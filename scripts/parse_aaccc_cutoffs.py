@@ -155,7 +155,7 @@ def match_college(raw_name: str, known_colleges: List[Dict[str, Any]]) -> Tuple[
     clean_raw = re.sub(r"\s+", " ", raw_name).strip()
     lowered = clean_raw.lower()
 
-    # Exact keywords for AACCC official allotment institute names
+    # Exact keywords for AACCC official allotment institute names (specific institutes before generic cities)
     keywords = [
         ("panchkula", "nia-panchkula", "National Institute of Ayurveda Satellite Campus, Panchkula"),
         ("dhargal", "aiia-goa", "All India Institute of Ayurveda (AIIA), Dhargal, Goa"),
@@ -181,15 +181,16 @@ def match_college(raw_name: str, known_colleges: List[Dict[str, Any]]) -> Tuple[
         ("gurukul", "gurukul-haridwar", "Uttarakhand Ayurved University, Gurukul Campus, Haridwar"),
         ("state ayurvedic college, lucknow", "sac-lucknow", "State Ayurvedic College & Hospital, Lucknow"),
         ("tudiyaganj lucknow", "sac-lucknow", "State Ayurvedic College & Hospital, Lucknow"),
+        ("jayendra saraswathi", "sjsac-chennai", "Sri Jayendra Saraswathi Ayurveda College, Chennai"),
         ("patna", "gac-patna", "Govt. Ayurvedic College & Hospital, Patna"),
         ("guwahati", "gac-guwahati", "Govt. Ayurvedic College, Jalukbari, Guwahati"),
         ("raipur", "gac-raipur", "Shri Narayan Prasad Awasthi Govt. Ayurveda College, Raipur"),
         ("thiruvananthapuram", "gac-trivandrum", "Govt. Ayurveda College, Thiruvananthapuram"),
         ("tripunithura", "gac-tripunithura", "Govt. Ayurveda College, Tripunithura, Ernakulam"),
         ("kannur", "gac-kannur", "Govt. Ayurveda College, Kannur, Kerala"),
+        ("mysuru", "gamc-mysuru", "Govt. Ayurveda Medical College, Mysuru"),
         ("bengaluru", "gamc-bengaluru", "Govt. Ayurveda Medical College, Bangalore"),
         ("bangalore", "gamc-bengaluru", "Govt. Ayurveda Medical College, Bangalore"),
-        ("mysuru", "gamc-mysuru", "Govt. Ayurveda Medical College, Mysuru"),
         ("nanded", "gac-nanded", "Govt. Ayurved College, Nanded"),
         ("nagpur", "gac-nagpur", "Govt. Ayurved College, Sakkardara, Nagpur"),
         ("osmanabad", "gac-osmanabad", "Govt. Ayurved College, Osmanabad"),
@@ -242,7 +243,6 @@ def match_college(raw_name: str, known_colleges: List[Dict[str, Any]]) -> Tuple[
         ("ollur", "vaidyaratnam-ollur", "Vaidyaratnam Ayurveda College, Ollur, Thrissur"),
         ("thaikattussery", "vaidyaratnam-ollur", "Vaidyaratnam Ayurveda College, Ollur, Thrissur"),
         ("junagadh", "gac-junagadh", "Govt. Ayurved College, Junagadh"),
-        ("jayendra saraswathi", "sjsac-chennai", "Sri Jayendra Saraswathi Ayurveda College, Chennai"),
         ("puri", "gopabandhu-puri", "Gopabandhu Ayurveda Mahavidyalaya, Puri"),
         ("gopabandhu", "gopabandhu-puri", "Gopabandhu Ayurveda Mahavidyalaya, Puri"),
         ("vadodara", "gac-vadodara", "Govt. Ayurveda College, Vadodara"),
@@ -396,10 +396,20 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
                     if not raw_inst or len(raw_inst) < 3 or raw_inst == "-":
                         continue
 
+                    # Check if PwD / Divyangjan
+                    is_pwd = (
+                        "pwd" in raw_allot_cat.lower()
+                        or "pwd" in raw_cand_cat.lower()
+                        or "gnyes" in raw_cand_cat.lower()
+                        or "gnyes" in raw_allot_cat.lower()
+                    )
+
                     # Normalize fields
                     canon_college, college_id = match_college(raw_inst, known_colleges)
                     canon_branch = normalize_branch(raw_course)
                     category, allot_cat_code = normalize_category(raw_allot_cat)
+                    if is_pwd and "pwd" not in allot_cat_code.lower():
+                        allot_cat_code = f"{allot_cat_code} PwD"
                     quota_name, quota_type = normalize_quota(raw_quota)
 
                     raw_records.append({
@@ -412,6 +422,7 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
                         "quota_type": quota_type,
                         "category": category,
                         "allotted_category": allot_cat_code,
+                        "is_pwd": is_pwd,
                         "round": round_name
                     })
 
@@ -421,14 +432,14 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
 
 def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    Groups allotment rows by (College, Branch, Quota, Category, Round)
+    Groups allotment rows by (College, Branch, Quota, Category, Allotted Category, Round, Is PwD)
     and calculates:
       - opening_rank (min AIR)
       - closing_rank (max AIR)
       - seats_allotted (count)
-    Also constructs a college_summary lookup dictionary.
+    Also constructs a college_summary lookup dictionary where non-PwD and PwD cutoffs are strictly separated.
     """
-    grouped: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
+    grouped: Dict[Tuple[str, str, str, str, str, str, bool], Dict[str, Any]] = {}
 
     for r in records:
         key = (
@@ -436,7 +447,9 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
             r["branch"],
             r["quota"],
             r["category"],
-            r["round"]
+            r.get("allotted_category", "OPEN"),
+            r["round"],
+            r.get("is_pwd", False)
         )
 
         rank = r.get("rank")
@@ -450,6 +463,7 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
                     "quota_type": r.get("quota_type", "AIQ"),
                     "category": r["category"],
                     "allotted_category": r.get("allotted_category", "OPEN"),
+                    "is_pwd": r.get("is_pwd", False),
                     "round": r["round"],
                     "ranks": [rank]
                 }
@@ -469,6 +483,7 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
             "quota_type": item["quota_type"],
             "category": item["category"],
             "allotted_category": item["allotted_category"],
+            "is_pwd": item["is_pwd"],
             "round": item["round"],
             "opening_rank": ranks[0],
             "closing_rank": ranks[-1],
@@ -482,14 +497,26 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
                 college_summary[cid] = {
                     "name": out_item["college"],
                     "closing_ranks_by_category": {},
+                    "pwd_closing_ranks": {},
                     "branches": set(),
                     "total_seats": 0
                 }
-            cat = out_item["category"]
-            c_rank = out_item["closing_rank"]
-            curr_max = college_summary[cid]["closing_ranks_by_category"].get(cat, 0)
-            if c_rank > curr_max:
-                college_summary[cid]["closing_ranks_by_category"][cat] = c_rank
+            
+            # CRITICAL: Standard closing_ranks_by_category reflects ONLY regular non-PwD seats!
+            if not out_item["is_pwd"]:
+                cat = out_item["category"]
+                c_rank = out_item["closing_rank"]
+                curr_max = college_summary[cid]["closing_ranks_by_category"].get(cat, 0)
+                if c_rank > curr_max:
+                    college_summary[cid]["closing_ranks_by_category"][cat] = c_rank
+            else:
+                # PwD seats tracked separately to avoid polluting standard merit cutoffs
+                pwd_cat = out_item["allotted_category"]
+                c_rank = out_item["closing_rank"]
+                curr_max = college_summary[cid]["pwd_closing_ranks"].get(pwd_cat, 0)
+                if c_rank > curr_max:
+                    college_summary[cid]["pwd_closing_ranks"][pwd_cat] = c_rank
+
             college_summary[cid]["branches"].add(out_item["branch"])
             college_summary[cid]["total_seats"] += out_item["seats_allotted"]
 
