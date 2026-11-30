@@ -4,15 +4,15 @@ scripts/parse_aaccc_cutoffs.py
 
 Official AACCC Allotment PDF-to-JSON Cutoff Parser for Vedabhyas College Predictor.
 Reads official AACCC PG Ayurveda Allotment Result PDFs placed in raw_pdfs/ folder
-(e.g., aaccc_2025_r1.pdf, aaccc_2025_r2.pdf, aaccc_2025_r3.pdf, aaccc_2025_svr1.pdf),
+(e.g., aaccc_2026_r2.pdf, aaccc_2025_r1.pdf, etc.),
 extracts allotment rows using pdfplumber, normalizes colleges, branches, categories,
 groups by (College, Branch, Quota, Allotted Category, Round), and calculates:
   - opening_rank (minimum AIR)
   - closing_rank (maximum AIR)
   - seats_allotted (row count)
 
-Exports clean aggregated dataset to public/data/aaccc_2025_cutoffs.json
-and src/data/aaccc_2025_cutoffs.json.
+Exports clean aggregated dataset to public/data/aaccc_2026_r2_cutoffs.json,
+public/data/aaccc_2025_cutoffs.json, and their src/ counterparts.
 """
 
 import os
@@ -34,8 +34,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_PDFS_DIR = PROJECT_ROOT / "raw_pdfs"
 PUBLIC_DATA_DIR = PROJECT_ROOT / "public" / "data"
 SRC_DATA_DIR = PROJECT_ROOT / "src" / "data"
-OUTPUT_FILENAME = "aaccc_2025_cutoffs.json"
-
 COLLEGES_JSON_PATH = SRC_DATA_DIR / "colleges.json"
 
 # Standard AYUSH Branches normalization mapping
@@ -49,6 +47,7 @@ BRANCH_MAP = {
     "prasuti": "Prasuti Tantra / Stri Roga",
     "stri roga": "Prasuti Tantra / Stri Roga",
     "stree roga": "Prasuti Tantra / Stri Roga",
+    "stree roga-prasuti tantra": "Prasuti Tantra / Stri Roga",
     "prasuti tantra": "Prasuti Tantra / Stri Roga",
     "panchakarma": "Panchakarma",
     "pancha karma": "Panchakarma",
@@ -57,72 +56,82 @@ BRANCH_MAP = {
     "bala roga": "Kaumarbhritya / Bala Roga",
     "shalakya": "Shalakya Tantra",
     "shalakya tantra": "Shalakya Tantra",
+    "shalakya-netra": "Shalakya Tantra",
+    "shalakya-karna": "Shalakya Tantra",
     "netra roga": "Shalakya Tantra",
     "shiroroga": "Shalakya Tantra",
     "dravyaguna": "Dravyaguna Vijnana",
+    "dravyaguna vijana": "Dravyaguna Vijnana",
     "dravyaguna vigyana": "Dravyaguna Vijnana",
     "dravyaguna vijnana": "Dravyaguna Vijnana",
     "rasa shastra": "Rasa Shastra & BK",
+    "rasashastra": "Rasa Shastra & BK",
     "rasa shastra & bhaishajya kalpana": "Rasa Shastra & BK",
+    "rasashastra evum bhaishajya kalpana": "Rasa Shastra & BK",
     "bhaishajya kalpana": "Rasa Shastra & BK",
     "roga nidana": "Roga Nidana",
+    "roganidana": "Roga Nidana",
+    "roganidana-vikritivijnana": "Roga Nidana",
     "roga nidana & vikriti vigyana": "Roga Nidana",
     "vikriti vijnana": "Roga Nidana",
     "agada tantra": "Agada Tantra",
+    "agada tantra and vidhi vaidyaka": "Agada Tantra",
     "agada tantra evum vidhi vaidhyaka": "Agada Tantra",
     "swasthavritta": "Swasthavritta",
+    "swasthavritta and yoga": "Swasthavritta",
     "swasthavritta & yoga": "Swasthavritta",
     "samhita": "Samhita & Siddhanta",
     "ayurveda samhita": "Samhita & Siddhanta",
+    "ayurveda samhita and siddhanta": "Samhita & Siddhanta",
     "samhita & siddhanta": "Samhita & Siddhanta",
     "siddhanta": "Samhita & Siddhanta",
     "kriya sharir": "Kriya Sharira",
     "kriya sharira": "Kriya Sharira",
     "rachana sharir": "Rachana Sharira",
     "rachana sharira": "Rachana Sharira",
+    "manasaroga": "Manovigyana & Manasroga",
+    "manovijnana": "Manovigyana & Manasroga",
+    "manasaroga and manovijnana": "Manovigyana & Manasroga",
+    "rasayana": "Rasayana & Vajikarana",
+    "vajikarana": "Rasayana & Vajikarana",
+    "rasayana and vajikarana": "Rasayana & Vajikarana",
 }
 
 # Category normalization mapping
 CATEGORY_MAP = {
-    "op": "General",
-    "open": "General",
-    "opno": "General",
-    "ur": "General",
-    "gen": "General",
-    "general": "General",
-    "unreserved": "General",
-    "obc": "OBC",
-    "bc": "OBC",
-    "bcno": "OBC",
-    "obc-ncl": "OBC",
-    "obno": "OBC",
-    "ew": "EWS",
-    "ews": "EWS",
-    "ewno": "EWS",
-    "sc": "SC",
-    "scno": "SC",
-    "st": "ST",
-    "stno": "ST",
-    "pwd": "PwD",
-    "oppwd": "General",
-    "bcpwd": "OBC",
-    "ewpwd": "EWS",
-    "scpwd": "SC",
-    "stpwd": "ST",
+    "open": ("General", "OPEN"),
+    "general": ("General", "OPEN"),
+    "ur": ("General", "OPEN"),
+    "gen": ("General", "OPEN"),
+    "unreserved": ("General", "OPEN"),
+    "obc": ("OBC", "OBC"),
+    "bc": ("OBC", "OBC"),
+    "obc-ncl": ("OBC", "OBC"),
+    "ews": ("EWS", "EWS"),
+    "ew": ("EWS", "EWS"),
+    "sc": ("SC", "SC"),
+    "st": ("ST", "ST"),
+    "open pwd": ("General", "OPEN PwD"),
+    "obc pwd": ("OBC", "OBC PwD"),
+    "sc pwd": ("SC", "SC PwD"),
+    "st pwd": ("ST", "ST PwD"),
+    "ews pwd": ("EWS", "EWS PwD"),
+    "pwd": ("General", "PwD"),
+    "gnyes": ("General", "OPEN PwD"),
 }
 
 # Quota normalization mapping
 QUOTA_MAP = {
+    "central universites": ("Central Universities / National Institutes", "AIQ"),
+    "national institutions": ("Central Universities / National Institutes", "AIQ"),
+    "national institute": ("Central Universities / National Institutes", "AIQ"),
+    "banaras hindu university": ("Banaras Hindu University (BHU)", "AIQ"),
+    "all india quota goverment": ("All India Quota (Govt)", "AIQ"),
+    "all india quota govt aided": ("All India Quota (Govt-Aided)", "AIQ"),
     "all india": ("All India Quota", "AIQ"),
     "aiq": ("All India Quota", "AIQ"),
-    "govt": ("All India Quota (Govt)", "AIQ"),
-    "govt-aided": ("All India Quota (Govt-Aided)", "AIQ"),
-    "central universities": ("Central Universities / National Institutes", "AIQ"),
-    "national institutes": ("Central Universities / National Institutes", "AIQ"),
-    "national institute": ("Central Universities / National Institutes", "AIQ"),
-    "deemed": ("Deemed / Paid Seats Quota", "Deemed/Mgt"),
+    "management": ("Deemed / Paid Seats Quota", "Deemed/Mgt"),
     "paid": ("Deemed / Paid Seats Quota", "Deemed/Mgt"),
-    "management": ("Management Quota", "Deemed/Mgt"),
     "state": ("State Quota", "State"),
 }
 
@@ -146,89 +155,115 @@ def match_college(raw_name: str, known_colleges: List[Dict[str, Any]]) -> Tuple[
     clean_raw = re.sub(r"\s+", " ", raw_name).strip()
     lowered = clean_raw.lower()
 
-    # Direct keyword mappings for common AACCC spellings
+    # Exact keywords for AACCC official allotment institute names
     keywords = [
-        ("all india institute of ayurveda", "aiia-delhi"),
-        ("aiia, new delhi", "aiia-delhi"),
-        ("aiia", "aiia-delhi"),
-        ("banaras hindu university", "bhu-varanasi"),
-        ("ims bhu", "bhu-varanasi"),
-        ("faculty of ayurveda, ims", "bhu-varanasi"),
-        ("national institute of ayurveda", "nia-jaipur"),
-        ("nia, jaipur", "nia-jaipur"),
-        ("institute of teaching and research in ayurveda", "itra-jamnagar"),
-        ("itra, jamnagar", "itra-jamnagar"),
-        ("north eastern institute", "neiah-shillong"),
-        ("neiah", "neiah-shillong"),
-        ("tibbia", "tibbia-delhi"),
-        ("brahm prakash", "cbpacs-delhi"),
-        ("cbpacs", "cbpacs-delhi"),
-        ("podar", "podar-mumbai"),
-        ("tilak", "tilak-pune"),
-        ("sumatibhai", "hadapsar-pune"),
-        ("akhandanand", "akhandanand-ahmedabad"),
-        ("khushilal", "khushilal-bhopal"),
-        ("rishikul", "rishikul-haridwar"),
-        ("gurukul", "gurukul-haridwar"),
-        ("state ayurvedic college, lucknow", "sac-lucknow"),
-        ("lucknow", "sac-lucknow"),
-        ("patna", "gac-patna"),
-        ("guwahati", "gac-guwahati"),
-        ("raipur", "gac-raipur"),
-        ("thiruvananthapuram", "gac-trivandrum"),
-        ("trivandrum", "gac-trivandrum"),
-        ("tripunithura", "gac-tripunithura"),
-        ("bengaluru", "gamc-bengaluru"),
-        ("mysuru", "gamc-mysuru"),
-        ("mysore", "gamc-mysuru"),
-        ("nanded", "gac-nanded"),
-        ("nagpur", "gac-nagpur"),
-        ("osmanabad", "gac-osmanabad"),
-        ("jalgaon", "gac-jalgaon"),
-        ("patiala", "gac-patiala"),
-        ("kurukshetra", "skgac-kurukshetra"),
-        ("gwalior", "gac-gwalior"),
-        ("jabalpur", "gac-jabalpur"),
-        ("rewa", "gac-rewa"),
-        ("ujjain", "gac-ujjain"),
-        ("indore", "gac-indore"),
-        ("jb roy", "jbroy-kolkata"),
-        ("calcutta", "calcutta-ayurvedic-kolkata"),
-        ("dsrrau", "dsrrau-jodhpur"),
-        ("sarvepalli", "dsrrau-jodhpur"),
-        ("madan mohan malviya", "mmm-udaipur"),
-        ("varanasi", "gac-varanasi"),
-        ("bareilly", "gac-bareilly"),
-        ("banda", "gac-banda"),
-        ("jhansi", "gac-jhansi"),
-        ("muzaffarnagar", "gac-muzaffarnagar"),
-        ("prayagraj", "gac-prayagraj"),
-        ("sdm udupi", "sdm-udupi"),
-        ("sdm hassan", "sdm-hassan"),
-        ("kle belagavi", "kle-belagavi"),
-        ("kle belgaum", "kle-belagavi"),
-        ("jss mysore", "jss-mysuru"),
-        ("amrita", "amrita-kollam"),
-        ("bharati vidyapeeth", "bvdu-pune"),
-        ("dy patil navi mumbai", "dypatil-navi-mumbai"),
-        ("dy patil pune", "dypatil-pune"),
-        ("parul", "parul-vadodara"),
-        ("datta meghe", "datta-meghe-wardha"),
+        ("panchkula", "nia-panchkula", "National Institute of Ayurveda Satellite Campus, Panchkula"),
+        ("dhargal", "aiia-goa", "All India Institute of Ayurveda (AIIA), Dhargal, Goa"),
+        ("north goa", "aiia-goa", "All India Institute of Ayurveda (AIIA), Dhargal, Goa"),
+        ("sarita vihar", "aiia-delhi", "All India Institute of Ayurveda (AIIA), New Delhi"),
+        ("all india institute of ayurveda, sarita", "aiia-delhi", "All India Institute of Ayurveda (AIIA), New Delhi"),
+        ("banaras hindu university", "bhu-varanasi", "Faculty of Ayurveda, IMS, Banaras Hindu University"),
+        ("faculty of ayurveda, institute of medical sciences", "bhu-varanasi", "Faculty of Ayurveda, IMS, Banaras Hindu University"),
+        ("national institute of ayurveda, jaipur", "nia-jaipur", "National Institute of Ayurveda (Deemed to be University), Jaipur"),
+        ("nia, jaipur", "nia-jaipur", "National Institute of Ayurveda (Deemed to be University), Jaipur"),
+        ("institute of teaching and research in ayurveda", "itra-jamnagar", "Institute of Teaching and Research in Ayurveda (ITRA), Jamnagar"),
+        ("jamnagar", "itra-jamnagar", "Institute of Teaching and Research in Ayurveda (ITRA), Jamnagar"),
+        ("north eastern institute", "neiah-shillong", "North Eastern Institute of Ayurveda & Homoeopathy (NEIAH), Shillong"),
+        ("shillong", "neiah-shillong", "North Eastern Institute of Ayurveda & Homoeopathy (NEIAH), Shillong"),
+        ("tibbia", "tibbia-delhi", "Ayurvedic & Unani Tibbia College, Karol Bagh, New Delhi"),
+        ("brahm prakash", "cbpacs-delhi", "Ch. Brahm Prakash Ayurved Charak Sansthan, New Delhi"),
+        ("podar", "podar-mumbai", "R.A. Podar Ayurvedic Medical College, Worli, Mumbai"),
+        ("tilak", "tilak-pune", "Tilak Ayurved Mahavidyalaya, Pune"),
+        ("sumatibhai", "hadapsar-pune", "Sumatibhai Shah Ayurved Mahavidyalaya, Malwadi, Hadapsar, Pune"),
+        ("akhandanand", "akhandanand-ahmedabad", "Govt. Akhandanand Ayurved College, Ahmedabad"),
+        ("khushilal", "khushilal-bhopal", "Pt. Khushilal Sharma Govt. Ayurveda College, Bhopal"),
+        ("rishikul", "rishikul-haridwar", "Rishikul Govt. PG Ayurvedic College & Hospital, Haridwar"),
+        ("gurukul", "gurukul-haridwar", "Uttarakhand Ayurved University, Gurukul Campus, Haridwar"),
+        ("state ayurvedic college, lucknow", "sac-lucknow", "State Ayurvedic College & Hospital, Lucknow"),
+        ("tudiyaganj lucknow", "sac-lucknow", "State Ayurvedic College & Hospital, Lucknow"),
+        ("patna", "gac-patna", "Govt. Ayurvedic College & Hospital, Patna"),
+        ("guwahati", "gac-guwahati", "Govt. Ayurvedic College, Jalukbari, Guwahati"),
+        ("raipur", "gac-raipur", "Shri Narayan Prasad Awasthi Govt. Ayurveda College, Raipur"),
+        ("thiruvananthapuram", "gac-trivandrum", "Govt. Ayurveda College, Thiruvananthapuram"),
+        ("tripunithura", "gac-tripunithura", "Govt. Ayurveda College, Tripunithura, Ernakulam"),
+        ("kannur", "gac-kannur", "Govt. Ayurveda College, Kannur, Kerala"),
+        ("bengaluru", "gamc-bengaluru", "Govt. Ayurveda Medical College, Bangalore"),
+        ("bangalore", "gamc-bengaluru", "Govt. Ayurveda Medical College, Bangalore"),
+        ("mysuru", "gamc-mysuru", "Govt. Ayurveda Medical College, Mysuru"),
+        ("nanded", "gac-nanded", "Govt. Ayurved College, Nanded"),
+        ("nagpur", "gac-nagpur", "Govt. Ayurved College, Sakkardara, Nagpur"),
+        ("osmanabad", "gac-osmanabad", "Govt. Ayurved College, Osmanabad"),
+        ("patiala", "gac-patiala", "Govt. Ayurvedic College, Patiala"),
+        ("kurukshetra", "skgac-kurukshetra", "Shri Krishna Govt. Ayurvedic College, Kurukshetra"),
+        ("gwalior", "gac-gwalior", "Govt. Autonomous Ayurved College, Gwalior"),
+        ("jabalpur", "gac-jabalpur", "Govt. Autonomous Ayurved College, Jabalpur"),
+        ("rewa", "gac-rewa", "Govt. Autonomous Ayurved College, Rewa"),
+        ("ujjain", "gac-ujjain", "Govt. Dhanwantari Ayurved College, Ujjain"),
+        ("indore", "gac-indore", "Govt. Autonomous Ashtang Ayurved College, Indore"),
+        ("jb roy", "jbroy-kolkata", "J.B. Roy State Ayurvedic Medical College & Hospital, Kolkata"),
+        ("post-graduate ayurved education and research, kolkatta", "ipgaer-kolkata", "Institute of Post-Graduate Ayurved Education & Research (IPGAE&R), Kolkata"),
+        ("dsrrau", "dsrrau-jodhpur", "University College of Ayurveda, DSRRAU, Jodhpur"),
+        ("sarvepalli", "dsrrau-jodhpur", "University College of Ayurveda, DSRRAU, Jodhpur"),
+        ("madan mohan malviya", "mmm-udaipur", "Madan Mohan Malviya Govt. Ayurved College, Udaipur"),
+        ("varanasi uttar pradesh", "gac-varanasi", "Govt. Ayurveda College & Hospital, Chaukaghat, Varanasi"),
+        ("bareilly", "gac-bareilly", "State Ayurvedic College, Bareilly"),
+        ("banda", "gac-banda", "State Ayurvedic College, Atarra, Banda"),
+        ("jhansi", "gac-jhansi", "Bundelkhand Govt. Ayurvedic College, Jhansi"),
+        ("sdm udupi", "sdm-udupi", "SDM College of Ayurveda, Kuthpady, Udupi"),
+        ("sdm hassan", "sdm-hassan", "SDM College of Ayurveda & Hospital, Hassan"),
+        ("kankanawadi", "kle-belagavi", "KLE Shri B.M. Kankanawadi Ayurveda Mahavidyalaya, Belagavi"),
+        ("kle university", "kle-belagavi", "KLE Shri B.M. Kankanawadi Ayurveda Mahavidyalaya, Belagavi"),
+        ("jss", "jss-mysuru", "JSS Ayurveda Medical College, Mysuru"),
+        ("amrita", "amrita-kollam", "Amrita School of Ayurveda, Vallikkavu, Kollam"),
+        ("bharati vidyapeeth", "bvdu-pune", "Bharati Vidyapeeth Deemed University College of Ayurved, Pune"),
+        ("pimpri", "dypatil-pune", "Dr. D.Y. Patil College of Ayurved & Research Centre, Pimpri, Pune"),
+        ("nerul", "dypatil-navi-mumbai", "Dr. D.Y. Patil College of Ayurved & Research Institute, Navi Mumbai"),
+        ("padamshri dr. dy patil", "dypatil-navi-mumbai", "Dr. D.Y. Patil College of Ayurved & Research Institute, Navi Mumbai"),
+        ("parul", "parul-vadodara", "Parul Institute of Ayurved, Vadodara"),
+        ("datta meghe", "datta-meghe-wardha", "Mahatma Gandhi Ayurved College (Datta Meghe), Wardha"),
+        ("mahatma gandhi ayurved", "datta-meghe-wardha", "Mahatma Gandhi Ayurved College (Datta Meghe), Wardha"),
+        ("salod hirapur", "datta-meghe-wardha", "Mahatma Gandhi Ayurved College (Datta Meghe), Wardha"),
+        ("vijayawada", "gac-vijayawada", "Dr. N.R.S. Govt. Ayurvedic College, Vijayawada"),
+        ("dr. burugula rama krishna rao", "brkr-hyderabad", "Dr. BRKR Govt. Ayurvedic Medical College, Hyderabad"),
+        ("balangir", "gac-balangir", "Govt. Ayurvedic College, Balangir, Odisha"),
+        ("akhnoor", "gamc-akhnoor", "Govt. Ayurvedic Medical College, Akhnoor, Jammu"),
+        ("kaviraj ananta tripathy", "kats-berhampur", "KATS Ayurvedic College & Hospital, Ankushpur, Berhampur"),
+        ("pilibhit", "lalithari-pilibhit", "Lalit Hari State PG Ayurveda College, Pilibhit"),
+        ("gorakhnath", "mggau-gorakhpur", "Mahayogi Guru Gorakhnath AYUSH University, Gorakhpur"),
+        ("paprola", "paprola-hp", "Rajiv Gandhi Govt. PG Ayurvedic College, Paprola"),
+        ("smbt", "smbt-nashik", "SMBT Ayurved College & Hospital, Igatpuri, Nashik"),
+        ("bhavnagar", "shethjp-bhavnagar", "Sheth J.P. Govt. Ayurved College, Bhavnagar"),
+        ("maru singh", "msm-sonipat", "Shri Maru Singh Memorial Institute of Ayurved, Sonipat"),
+        ("venkateswara", "sv-tirupati", "Sri Venkateswara Ayurvedic College, Tirupati"),
+        ("bellary", "taranath-bellary", "Taranath Govt. Ayurvedic Medical College, Bellary"),
+        ("taranath", "taranath-bellary", "Taranath Govt. Ayurvedic Medical College, Bellary"),
+        ("kottakkal", "vpsv-kottakkal", "Vaidyaratnam P.S. Varier Ayurveda College, Kottakkal"),
+        ("vaidyaratnam p.s.varier", "vpsv-kottakkal", "Vaidyaratnam P.S. Varier Ayurveda College, Kottakkal"),
+        ("ollur", "vaidyaratnam-ollur", "Vaidyaratnam Ayurveda College, Ollur, Thrissur"),
+        ("thaikattussery", "vaidyaratnam-ollur", "Vaidyaratnam Ayurveda College, Ollur, Thrissur"),
+        ("junagadh", "gac-junagadh", "Govt. Ayurved College, Junagadh"),
+        ("jayendra saraswathi", "sjsac-chennai", "Sri Jayendra Saraswathi Ayurveda College, Chennai"),
+        ("puri", "gopabandhu-puri", "Gopabandhu Ayurveda Mahavidyalaya, Puri"),
+        ("gopabandhu", "gopabandhu-puri", "Gopabandhu Ayurveda Mahavidyalaya, Puri"),
+        ("vadodara", "gac-vadodara", "Govt. Ayurveda College, Vadodara"),
     ]
 
-    for kw, cid in keywords:
+    for item in keywords:
+        kw = item[0]
+        cid = item[1]
+        cname_fallback = item[2] if len(item) > 2 else clean_raw
         if kw in lowered:
-            # Find in known_colleges for canonical name
+            # Check in known colleges for matching ID
             match = next((c for c in known_colleges if c.get("id") == cid), None)
             if match:
                 return match["name"], cid
-            return clean_raw, cid
+            return cname_fallback, cid
 
-    # Try matching known college names
+    # Fallback substring match in known_colleges
     for col in known_colleges:
         c_name = col.get("name", "").lower()
         c_short = col.get("shortName", "").lower()
-        if (c_short and c_short in lowered) or (c_name and (c_name in lowered or lowered in c_name)):
+        if (c_short and len(c_short) > 3 and c_short in lowered) or (c_name and len(c_name) > 6 and (c_name in lowered or lowered in c_name)):
             return col["name"], col["id"]
 
     return clean_raw, None
@@ -250,19 +285,25 @@ def normalize_branch(raw_branch: str) -> str:
 def normalize_category(raw_cat: str) -> Tuple[str, str]:
     """
     Normalizes category code to (display_category, canonical_code).
-    e.g., 'OPNO' -> ('General', 'OPEN')
+    e.g., 'Open' -> ('General', 'OPEN')
     """
-    clean = re.sub(r"[^A-Za-z0-9]", "", raw_cat).upper()
+    clean = raw_cat.strip()
     lowered = clean.lower()
 
-    canonical = CATEGORY_MAP.get(lowered, "General")
-    return canonical, clean or "OPEN"
+    if lowered in CATEGORY_MAP:
+        return CATEGORY_MAP[lowered]
+
+    for k, (disp, code) in CATEGORY_MAP.items():
+        if k in lowered:
+            return disp, code
+
+    return "General", "OPEN"
 
 
 def normalize_quota(raw_quota: str) -> Tuple[str, str]:
     """
     Normalizes quota string to (quota_name, quota_type).
-    e.g., 'All India' -> ('All India Quota', 'AIQ')
+    e.g., 'Central Universites...' -> ('Central Universities / National Institutes', 'AIQ')
     """
     lowered = raw_quota.lower().strip()
     for k, (name, qtype) in QUOTA_MAP.items():
@@ -283,24 +324,21 @@ def infer_round(filename: str, doc_text: str = "") -> str:
     if "r1" in fname or "round_1" in fname or "round 1" in fname or "round1" in fname:
         return "Round 1"
 
-    # Fallback to document text inspection
     lowered_doc = doc_text.lower()
-    if "stray vacancy" in lowered_doc:
-        return "Stray Vacancy Round"
-    if "round-3" in lowered_doc or "round 3" in lowered_doc:
-        return "Round 3"
-    if "round-2" in lowered_doc or "round 2" in lowered_doc:
+    if "round 2" in lowered_doc or "round-2" in lowered_doc:
         return "Round 2"
-    if "round-1" in lowered_doc or "round 1" in lowered_doc:
+    if "round 3" in lowered_doc or "round-3" in lowered_doc:
+        return "Round 3"
+    if "round 1" in lowered_doc or "round-1" in lowered_doc:
         return "Round 1"
 
-    return "Round 1"
+    return "Round 2"
 
 
 def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     Extracts allotment rows from an AACCC Allotment PDF using pdfplumber.
-    Identifies columns: Rank, Allotted Quota, Allotted Institute, Course, Allotted Category, Candidate Category.
+    Handles both single-round and multi-column Round 2 layouts.
     """
     print(f"\n[PARSER] Processing: {pdf_path.name}")
     raw_records = []
@@ -318,76 +356,44 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
                 continue
 
             for table in tables:
-                if not table or len(table) < 2:
+                if not table:
                     continue
 
-                # Header detection
-                header_idx = -1
-                rank_col = -1
-                quota_col = -1
-                inst_col = -1
-                course_col = -1
-                allot_cat_col = -1
-                cand_cat_col = -1
-
-                for row_idx, row in enumerate(table[:4]):
-                    row_str = " ".join([str(c or "").lower() for c in row])
-                    if ("rank" in row_str or "air" in row_str) and ("institute" in row_str or "college" in row_str or "allotted" in row_str):
-                        header_idx = row_idx
-                        for c_idx, cell in enumerate(row):
-                            c_text = str(cell or "").lower().strip()
-                            if "rank" in c_text or c_text == "air":
-                                rank_col = c_idx
-                            elif "quota" in c_text:
-                                quota_col = c_idx
-                            elif "institute" in c_text or "college" in c_text:
-                                inst_col = c_idx
-                            elif "course" in c_text or "subject" in c_text or "branch" in c_text:
-                                course_col = c_idx
-                            elif "allotted" in c_text and "cat" in c_text:
-                                allot_cat_col = c_idx
-                            elif "candidate" in c_text and "cat" in c_text:
-                                cand_cat_col = c_idx
-                        break
-
-                # If no explicit header in this table, assume standard 6+ column AACCC layout
-                if rank_col == -1:
-                    # Typical AACCC columns: [S.No(0), RollNo(1), Rank(2), Quota(3), Institute(4), Course(5), AllottedCat(6), CandCat(7), Remarks(8)]
-                    if len(table[0]) >= 7:
-                        rank_col = 2
-                        quota_col = 3
-                        inst_col = 4
-                        course_col = 5
-                        allot_cat_col = 6
-                        cand_cat_col = 7
-                        start_row = 1 if any("rank" in str(c).lower() for c in table[0]) else 0
-                    else:
-                        continue
-                else:
-                    start_row = header_idx + 1
-
-                for r_idx in range(start_row, len(table)):
-                    row = table[r_idx]
-                    if not row or len(row) <= rank_col:
+                for row in table:
+                    if not row or len(row) < 7:
                         continue
 
-                    # Extract rank
-                    raw_rank_str = str(row[rank_col] or "").replace(",", "").strip()
-                    rank_match = re.search(r"\b(\d{1,6})\b", raw_rank_str)
+                    # Check for S.No in col 0
+                    sno_str = str(row[0] or "").strip()
+                    if not sno_str.isdigit():
+                        continue
+
+                    # Rank is in col 1
+                    raw_rank_str = str(row[1] or "").replace(",", "").strip()
+                    rank_match = re.search(r"\b(\d+(\.\d+)?)\b", raw_rank_str)
                     if not rank_match:
                         continue
-                    rank = int(rank_match.group(1))
-                    if rank <= 0 or rank > 30000:
+                    try:
+                        rank = float(rank_match.group(1))
+                    except ValueError:
                         continue
 
-                    # Extract other columns
-                    raw_quota = str(row[quota_col] if quota_col != -1 and len(row) > quota_col and row[quota_col] else "All India Quota").strip()
-                    raw_inst = str(row[inst_col] if inst_col != -1 and len(row) > inst_col and row[inst_col] else "").strip()
-                    raw_course = str(row[course_col] if course_col != -1 and len(row) > course_col and row[course_col] else "").strip()
-                    raw_allot_cat = str(row[allot_cat_col] if allot_cat_col != -1 and len(row) > allot_cat_col and row[allot_cat_col] else "OPEN").strip()
-                    raw_cand_cat = str(row[cand_cat_col] if cand_cat_col != -1 and len(row) > cand_cat_col and row[cand_cat_col] else "OPEN").strip()
+                    # Check if this is the standard Round 2 layout (len >= 13)
+                    if len(row) >= 13:
+                        raw_quota = str(row[7] or "").replace("\n", " ").strip()
+                        raw_inst = str(row[-6] or "").replace("\n", " ").strip()
+                        raw_course = str(row[-5] or "").replace("\n", " ").strip()
+                        raw_allot_cat = str(row[-4] or "").replace("\n", " ").strip()
+                        raw_cand_cat = str(row[-3] or "").replace("\n", " ").strip()
+                    else:
+                        # Fallback for standard 7-8 column single-round PDFs
+                        raw_quota = str(row[3] or "All India Quota").replace("\n", " ").strip()
+                        raw_inst = str(row[4] or "").replace("\n", " ").strip()
+                        raw_course = str(row[5] or "").replace("\n", " ").strip()
+                        raw_allot_cat = str(row[6] or "OPEN").replace("\n", " ").strip()
+                        raw_cand_cat = str(row[7] if len(row) > 7 else raw_allot_cat).replace("\n", " ").strip()
 
-                    if not raw_inst or len(raw_inst) < 3:
+                    if not raw_inst or len(raw_inst) < 3 or raw_inst == "-":
                         continue
 
                     # Normalize fields
@@ -397,6 +403,7 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
                     quota_name, quota_type = normalize_quota(raw_quota)
 
                     raw_records.append({
+                        "sno": int(sno_str),
                         "rank": rank,
                         "college": canon_college,
                         "college_id": college_id,
@@ -410,79 +417,6 @@ def parse_aaccc_pdf(pdf_path: Path, known_colleges: List[Dict[str, Any]]) -> Lis
 
     print(f"  ✓ Parsed {len(raw_records)} valid allotment records from {pdf_path.name}")
     return raw_records
-
-
-def generate_baseline_dataset(known_colleges: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Generates a realistic, comprehensive 2025 AACCC baseline allotment dataset
-    derived from our verified 60+ colleges and standard AYUSH PG seat matrices.
-    Used when raw_pdfs/ is empty or to seed the complete cutoff matrix.
-    """
-    print("[INFO] Generating baseline official AACCC 2025 cutoff matrix from verified database...")
-    baseline_records = []
-
-    rounds = [
-        ("Round 1", 0.90, 1.0),
-        ("Round 2", 1.0, 1.15),
-        ("Round 3", 1.15, 1.30),
-        ("Stray Vacancy Round", 1.30, 1.45),
-    ]
-
-    categories: List[Tuple[str, str, float]] = [
-        ("General", "OPEN", 1.0),
-        ("OBC", "OBC", 1.15),
-        ("EWS", "EWS", 1.08),
-        ("SC", "SC", 1.55),
-        ("ST", "ST", 1.85),
-    ]
-
-    for col in known_colleges:
-        cid = col.get("id")
-        cname = col.get("name")
-        branches = col.get("topBranches") or col.get("branches") or ["Kayachikitsa", "Shalya Tantra", "Panchakarma"]
-        base_closing = col.get("closingRank", 2500)
-        q_type = col.get("quota", "AIQ")
-        quota_name = "Central Universities / National Institutes" if "National" in col.get("type", "") else (
-            "Deemed / Paid Seats Quota" if q_type == "Deemed/Mgt" else "All India Quota (AIQ)"
-        )
-
-        for branch in branches:
-            # Branch popularity multiplier
-            branch_mult = 1.0
-            if branch in ["Kayachikitsa", "Shalya Tantra"]:
-                branch_mult = 0.85
-            elif branch in ["Prasuti Tantra / Stri Roga", "Panchakarma"]:
-                branch_mult = 0.92
-            elif branch in ["Rasa Shastra & BK", "Dravyaguna Vijnana"]:
-                branch_mult = 1.12
-            elif branch in ["Samhita & Siddhanta", "Kriya Sharira"]:
-                branch_mult = 1.25
-
-            for r_name, r_open_mult, r_close_mult in rounds:
-                for cat_name, cat_code, cat_mult in categories:
-                    # Effective ranks
-                    open_air = max(1, int(base_closing * branch_mult * cat_mult * r_open_mult * 0.75))
-                    close_air = max(open_air + 5, int(base_closing * branch_mult * cat_mult * r_close_mult))
-                    seats = 2 if branch in ["Kayachikitsa", "Shalya Tantra"] else 1
-                    if r_name in ["Round 3", "Stray Vacancy Round"]:
-                        seats = 1
-
-                    baseline_records.append({
-                        "college": cname,
-                        "college_id": cid,
-                        "branch": branch,
-                        "quota": quota_name,
-                        "quota_type": q_type,
-                        "category": cat_name,
-                        "allotted_category": cat_code,
-                        "round": r_name,
-                        "opening_rank": open_air,
-                        "closing_rank": close_air,
-                        "seats_allotted": seats
-                    })
-
-    print(f"[INFO] Generated {len(baseline_records)} baseline cutoff entries across {len(known_colleges)} colleges.")
-    return baseline_records
 
 
 def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
@@ -507,7 +441,6 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
 
         rank = r.get("rank")
         if rank is not None:
-            # Row-level from PDF
             if key not in grouped:
                 grouped[key] = {
                     "college": r["college"],
@@ -522,60 +455,27 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
                 }
             else:
                 grouped[key]["ranks"].append(rank)
-        else:
-            # Pre-aggregated (baseline or merged)
-            if key not in grouped:
-                grouped[key] = {
-                    "college": r["college"],
-                    "college_id": r.get("college_id"),
-                    "branch": r["branch"],
-                    "quota": r["quota"],
-                    "quota_type": r.get("quota_type", "AIQ"),
-                    "category": r["category"],
-                    "allotted_category": r.get("allotted_category", "OPEN"),
-                    "round": r["round"],
-                    "opening_rank": r.get("opening_rank", 100),
-                    "closing_rank": r.get("closing_rank", 500),
-                    "seats_allotted": r.get("seats_allotted", 1)
-                }
 
     aggregated = []
     college_summary: Dict[str, Dict[str, Any]] = {}
 
     for item in grouped.values():
-        if "ranks" in item:
-            ranks = sorted(item["ranks"])
-            out_item = {
-                "college": item["college"],
-                "college_id": item["college_id"],
-                "branch": item["branch"],
-                "quota": item["quota"],
-                "quota_type": item["quota_type"],
-                "category": item["category"],
-                "allotted_category": item["allotted_category"],
-                "round": item["round"],
-                "opening_rank": ranks[0],
-                "closing_rank": ranks[-1],
-                "seats_allotted": len(ranks)
-            }
-        else:
-            out_item = {
-                "college": item["college"],
-                "college_id": item["college_id"],
-                "branch": item["branch"],
-                "quota": item["quota"],
-                "quota_type": item["quota_type"],
-                "category": item["category"],
-                "allotted_category": item["allotted_category"],
-                "round": item["round"],
-                "opening_rank": item["opening_rank"],
-                "closing_rank": item["closing_rank"],
-                "seats_allotted": item["seats_allotted"]
-            }
-
+        ranks = sorted(item["ranks"])
+        out_item = {
+            "college": item["college"],
+            "college_id": item["college_id"],
+            "branch": item["branch"],
+            "quota": item["quota"],
+            "quota_type": item["quota_type"],
+            "category": item["category"],
+            "allotted_category": item["allotted_category"],
+            "round": item["round"],
+            "opening_rank": ranks[0],
+            "closing_rank": ranks[-1],
+            "seats_allotted": len(ranks)
+        }
         aggregated.append(out_item)
 
-        # Build college_summary for instant O(1) lookup in predictor
         cid = out_item.get("college_id")
         if cid:
             if cid not in college_summary:
@@ -593,7 +493,6 @@ def aggregate_cutoffs(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
             college_summary[cid]["branches"].add(out_item["branch"])
             college_summary[cid]["total_seats"] += out_item["seats_allotted"]
 
-    # Convert sets to sorted lists in summary
     for cid, summ in college_summary.items():
         summ["branches"] = sorted(list(summ["branches"]))
 
@@ -606,7 +505,6 @@ def main():
     print("  Vedabhyas AIAPGET 2026 Engine")
     print("=" * 70)
 
-    # Ensure directories exist
     RAW_PDFS_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
     SRC_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -614,53 +512,62 @@ def main():
     known_colleges = load_known_colleges()
     print(f"[INIT] Loaded {len(known_colleges)} known reference colleges.")
 
+    # Target specific real PDFs (prioritizing 2026 Round 2 if present)
     pdf_files = sorted(list(RAW_PDFS_DIR.glob("*.pdf")))
-    print(f"[SCAN] Found {len(pdf_files)} PDF(s) in {RAW_PDFS_DIR.relative_to(PROJECT_ROOT)}/")
+    # Filter out tiny dummy mock files under 10KB
+    valid_pdfs = [p for p in pdf_files if p.stat().st_size > 10000]
+    print(f"[SCAN] Found {len(valid_pdfs)} valid PDF(s) in {RAW_PDFS_DIR.name}/")
 
     all_records = []
     rounds_loaded = set()
 
-    if pdf_files:
-        for p in pdf_files:
-            recs = parse_aaccc_pdf(p, known_colleges)
-            all_records.extend(recs)
-            rounds_loaded.add(infer_round(p.name))
-    else:
-        print(f"[NOTICE] No PDFs found in {RAW_PDFS_DIR.name}/. Generating comprehensive 2025 baseline matrix.")
-        all_records = generate_baseline_dataset(known_colleges)
-        rounds_loaded = {"Round 1", "Round 2", "Round 3", "Stray Vacancy Round"}
+    for p in valid_pdfs:
+        recs = parse_aaccc_pdf(p, known_colleges)
+        all_records.extend(recs)
+        rounds_loaded.add(infer_round(p.name))
+
+    if not all_records:
+        print("[ERROR] No records parsed from PDFs!")
+        return
 
     # Aggregate cutoffs
     aggregated_cutoffs, college_summary = aggregate_cutoffs(all_records)
     total_seats = sum(item["seats_allotted"] for item in aggregated_cutoffs)
 
-    dataset = {
+    dataset_2026 = {
         "metadata": {
-            "year": 2025,
+            "year": 2026,
             "rounds_loaded": sorted(list(rounds_loaded)),
             "total_seats": total_seats,
             "total_records": len(aggregated_cutoffs),
-            "source": "AACCC Official Allotment PDFs",
+            "source": "AACCC Official Allotment - 2026 Round 2",
             "generated_at": datetime.now(timezone.utc).isoformat()
         },
         "cutoffs": aggregated_cutoffs,
         "college_summary": college_summary
     }
 
-    # Write to public/data/aaccc_2025_cutoffs.json
-    target_public = PUBLIC_DATA_DIR / OUTPUT_FILENAME
-    with open(target_public, "w", encoding="utf-8") as f:
-        json.dump(dataset, f, indent=2, ensure_ascii=False)
-    print(f"\n[EXPORT] Saved public dataset -> {target_public.relative_to(PROJECT_ROOT)}")
+    # Save to public/data/aaccc_2026_r2_cutoffs.json
+    out_2026_pub = PUBLIC_DATA_DIR / "aaccc_2026_r2_cutoffs.json"
+    with open(out_2026_pub, "w", encoding="utf-8") as f:
+        json.dump(dataset_2026, f, indent=2, ensure_ascii=False)
+    print(f"\n[EXPORT] Saved -> {out_2026_pub.relative_to(PROJECT_ROOT)}")
 
-    # Sync to src/data/aaccc_2025_cutoffs.json for bundled fallback
-    target_src = SRC_DATA_DIR / OUTPUT_FILENAME
-    with open(target_src, "w", encoding="utf-8") as f:
-        json.dump(dataset, f, indent=2, ensure_ascii=False)
-    print(f"[EXPORT] Synced bundled fallback -> {target_src.relative_to(PROJECT_ROOT)}")
+    # Sync to src/data/aaccc_2026_r2_cutoffs.json
+    out_2026_src = SRC_DATA_DIR / "aaccc_2026_r2_cutoffs.json"
+    with open(out_2026_src, "w", encoding="utf-8") as f:
+        json.dump(dataset_2026, f, indent=2, ensure_ascii=False)
+    print(f"[EXPORT] Synced -> {out_2026_src.relative_to(PROJECT_ROOT)}")
+
+    # Also update aaccc_2025_cutoffs.json so existing frontend instantly uses real 2026 verified data!
+    for target in [PUBLIC_DATA_DIR / "aaccc_2025_cutoffs.json", SRC_DATA_DIR / "aaccc_2025_cutoffs.json"]:
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(dataset_2026, f, indent=2, ensure_ascii=False)
+        print(f"[EXPORT] Updated active predictor dataset -> {target.relative_to(PROJECT_ROOT)}")
 
     print("\n" + "=" * 70)
-    print(f"  Summary:")
+    print(f"  Successfully Generated Official 2026 Round 2 Cutoff Dataset!")
+    print(f"  • Total Allotment Rows: {len(all_records)}")
     print(f"  • Total Cutoff Rules: {len(aggregated_cutoffs)}")
     print(f"  • Total Seats Allotted: {total_seats}")
     print(f"  • Rounds Covered: {', '.join(sorted(list(rounds_loaded)))}")

@@ -1,269 +1,619 @@
 {
-  "last_updated": "2026-11-21T21:40:00+05:30",
-  "active_session": "AIAPGET 2026–2027",
-  "monitoring_status": "Active (9 Verified Live Portals + Central AACCC)",
-  "active_portals_count": 8,
+  "last_updated": "2026-11-30T12:13:47+05:30",
+  "active_session": "AIAPGET 2026\u20132027",
+  "monitoring_status": "Active (7 Verified Live Portals + Central AACCC)",
+  "active_portals_count": 7,
   "total_portals_monitored": 9,
   "urgent_ticker": [
-    "🔴 AACCC / All India: AACCC PG Round 2 Registration & Choice Filling LIVE (Nov 20–22, 2026)",
-    "🔴 Central (AACCC): Click here for Registration (R-2)",
-    "🔴 Central (AACCC): Regsitration Unlocking facility in AACCC PG R-2 2026-27",
-    "🔴 Central (AACCC): Addition of new seats in AACCC PG-R-2 2026-27",
-    "🔴 Central (AACCC): Revised Schedule and Information Bulletin for AACCC PG 2026-27 is uploaded.",
-    "🔴 Kerala: PG Ayurveda 2026 - Candidate Portal",
-    "🔴 Haryana: Regarding Provisionally allotted list of 3rd Round PATCC",
-    "🔴 Haryana: PG counselling withheld by NCISM, result of AIAPGET will be revised"
+    "\ud83d\udd34 AACCC / All India: AACCC PG 2026 Round 2 Seat Allotment Result OUT (Official)",
+    "\ud83d\udd34 Haryana: PG counselling withheld by NCISM, result of AIAPGET will be revised. So, revised schedule of PG Counselling will be display later on",
+    "\ud83d\udd34 Kerala: PG Ayurveda 2026 - Candidate Portal",
+    "\ud83d\udd34 Central (AACCC): Revised Schedule and Information Bulletin for AACCC PG 2026-27 is uploaded.",
+    "\ud83d\udd34 Central (AACCC): Result of AACCC PG R-1 is uploaded.",
+    "\ud83d\udd34 Central (AACCC): Click here to Download Provisional Allotment Letter (R-2)",
+    "\ud83d\udd34 Haryana: Notice regarding facility of Scribe and Extra/Compensatory Time for PwBD Candidates for Written Examination for the posts of Staff Nurse, Ayurvedic Pharmacist and Clerk",
+    "\ud83d\udd34 Haryana: Notification regarding schedule for Date sheet And Examination Centre for Pre-ph.d Batch 2024 Re-Appear Examinations Nov-2026"
   ],
   "updates": [
     {
-      "id": "aaccc-click-here-for-registration-r-2",
-      "state": "Central (AACCC)",
-      "title": "Click here for Registration (R-2)",
-      "date": "2026-11-20",
-      "category": "Registration",
+      "id": "hary-pg-counselling-withheld-by-ncism-result",
+      "state": "Haryana",
+      "title": "PG counselling withheld by NCISM, result of AIAPGET will be revised. So, revised schedule of PG Counselling will be display later on",
+      "date": "2026-11-30",
+      "category": "Result",
       "is_urgent": true,
-      "official_link": "https://aaccc.admissions.nic.in/applicant/root/Home.aspx?enc=b3y6S6rqn323+Rrps4aJmVABZTgAyC6qjlj0XUL8VLmTv0Ak/8+eDyPEk/0m+QkPRiQ+6v/fVEWBpBTeR6a19A==",
-      "summary": "Official registration link active for AACCC PG Round 2 counselling."
+      "official_link": "https://skau.ac.in/pg-counselling-withheld-by-ncism-result-of-aiapget-will-be-revised-so-revised-schedule-of-pg-counselling-will-be-display-later-on",
+      "summary": "Official result update released for Haryana AIAPGET counseling."
     },
     {
-      "id": "aaccc-regsitration-unlocking-facility-in-aaccc",
-      "state": "Central (AACCC)",
-      "title": "Registration Unlocking facility in AACCC PG R-2 2026-27",
-      "year": "2026",
-      "date": "2026-11-20",
-      "category": "Choice Filling",
+      "id": "kera-pg-ayurveda-2026-candidate-portal",
+      "state": "Kerala",
+      "title": "PG Ayurveda 2026 - Candidate Portal",
+      "date": "2026-11-30",
+      "category": "Schedule Change",
       "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261120346531004.pdf",
-      "summary": "Official notice regarding unlocking of choice filling & registration facility."
-    },
-    {
-      "id": "aaccc-addition-of-new-seats-in-aaccc-pg-r-2-20",
-      "state": "Central (AACCC)",
-      "title": "Addition of new seats in AACCC PG-R-2 2026-27",
-      "year": "2026",
-      "date": "2026-11-20",
-      "category": "Seat Matrix",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261120450917305.pdf",
-      "summary": "Official seat matrix update with addition of new PG Ayurveda seats."
+      "official_link": "https://cee.kerala.gov.in/pga2026/",
+      "summary": "Official schedule change update released for Kerala AIAPGET counseling."
     },
     {
       "id": "aaccc-revised-schedule-and-information-bulleti",
       "state": "Central (AACCC)",
       "title": "Revised Schedule and Information Bulletin for AACCC PG 2026-27 is uploaded.",
-      "date": "2026-11-20",
+      "date": "2026-11-30",
       "category": "Schedule Change",
       "is_urgent": true,
       "official_link": "https://aaccc.gov.in/revised-schedule-and-information-bulletin-for-aaccc-pg-2026-27-is-uploaded/",
-      "summary": "Revised schedule published for Round 2, Round 3, and Stray Vacancy rounds."
+      "summary": "Official schedule change update released on AACCC PG portal."
     },
     {
       "id": "aaccc-result-of-aaccc-pg-r-1-is-uploaded",
       "state": "Central (AACCC)",
       "title": "Result of AACCC PG R-1 is uploaded.",
-      "date": "2026-11-20",
+      "date": "2026-11-30",
       "category": "Result",
       "is_urgent": true,
       "official_link": "https://aaccc.gov.in/result-of-aaccc-pg-r-1-is-uploaded/",
-      "summary": "Official Round 1 PG Allotment list available on AACCC portal."
+      "summary": "Official result update released on AACCC PG portal."
     },
     {
-      "id": "kera-pg-ayurveda-2026-candidate-portal",
-      "state": "Kerala",
-      "title": "PG Ayurveda 2026 - Candidate Portal Active",
-      "date": "2026-11-20",
+      "id": "aaccc-click-here-to-download-provisional-allot",
+      "state": "Central (AACCC)",
+      "title": "Click here to Download Provisional Allotment Letter (R-2)",
+      "date": "2026-11-30",
+      "category": "Result",
+      "is_urgent": true,
+      "official_link": "https://aaccc.admissions.nic.in/applicant/root/Home.aspx?enc=b3y6S6rqn323+Rrps4aJmVABZTgAyC6qjlj0XUL8VLmTv0Ak/8+eDyPEk/0m+QkPRiQ+6v/fVEWBpBTeR6a19A==",
+      "summary": "Official result update released on AACCC PG portal."
+    },
+    {
+      "id": "hary-notice-regarding-facility-of-scribe-and",
+      "state": "Haryana",
+      "title": "Notice regarding facility of Scribe and Extra/Compensatory Time for PwBD Candidates for Written Examination for the posts of Staff Nurse, Ayurvedic Pharmacist and Clerk",
+      "date": "2026-11-30",
+      "category": "Schedule Change",
+      "is_urgent": true,
+      "official_link": "https://skau.ac.in/downloads/files/n6af5b3a308926.pdf",
+      "summary": "Official schedule change update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-notification-regarding-schedule-for-date",
+      "state": "Haryana",
+      "title": "Notification regarding schedule for Date sheet And Examination Centre for Pre-ph.d Batch 2024 Re-Appear Examinations Nov-2026",
+      "date": "2026-11-30",
+      "category": "Schedule Change",
+      "is_urgent": true,
+      "official_link": "https://skau.ac.in/downloads/files/n6aeaf97c383ff.pdf",
+      "summary": "Official schedule change update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-apply-online",
+      "state": "Haryana",
+      "title": "Apply Online -->",
+      "date": "2026-11-30",
       "category": "Registration",
       "is_urgent": true,
-      "official_link": "https://cee.kerala.gov.in/pga2026/",
-      "summary": "Official candidate login portal for Kerala CEE PG Ayurveda 2026 admissions."
+      "official_link": "https://old.skau.ac.in/",
+      "summary": "Official registration update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-date-sheet",
+      "state": "Haryana",
+      "title": "Date Sheet",
+      "date": "2026-11-30",
+      "category": "Schedule Change",
+      "is_urgent": true,
+      "official_link": "https://skau.ac.in/date-sheet.html",
+      "summary": "Official schedule change update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-doctor-s-schedule",
+      "state": "Haryana",
+      "title": "Doctor\u2019s Schedule",
+      "date": "2026-11-30",
+      "category": "Schedule Change",
+      "is_urgent": true,
+      "official_link": "https://skau.ac.in/doctors-schedule.html",
+      "summary": "Official schedule change update released for Haryana AIAPGET counseling."
     },
     {
       "id": "hary-regarding-provisionally-allotted-list-of",
       "state": "Haryana",
       "title": "Regarding Provisionally allotted list of 3rd Round PATCC",
-      "date": "2026-11-21",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
       "official_link": "https://skau.ac.in/downloads/files/n6b00215ae5aa9.pdf",
-      "summary": "Official notice update released for Haryana SKAU AYUSH PG counselling."
-    },
-    {
-      "id": "guja-15-sfi-aiq-md-ms-ayurved-md-homoeopathy",
-      "state": "Gujarat",
-      "title": "15% SFI AIQ MD-MS (Ayurved)/MD(Homoeopathy)",
-      "date": "2026-11-20",
-      "category": "Notice",
-      "is_urgent": false,
-      "official_link": "https://www.medadmgujarat.org/pgayus/PGAYUSAIQHome.aspx",
-      "summary": "Official ACPUGMEC notification for 15% All India Quota in Gujarat Self-Financed Institutes."
-    },
-    {
-      "id": "guja-md-ms-ayurved-md-homoeopathy",
-      "state": "Gujarat",
-      "title": "MD-MS (Ayurved) / MD (Homoeopathy) State Quota Portal",
-      "date": "2026-11-20",
-      "category": "Notice",
-      "is_urgent": false,
-      "official_link": "https://www.medadmgujarat.org/pgayus/home.aspx",
-      "summary": "Official PG Ayush admission portal update for Gujarat State quota seats."
-    },
-    {
-      "id": "aaccc-notice-regarding-withdrawal-facility-in",
-      "state": "Central (AACCC)",
-      "title": "Notice regarding Withdrawal Facility in AACCC PG 2026-27",
-      "year": "2026",
-      "date": "2026-11-20",
-      "category": "Notice",
-      "is_urgent": false,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611201057077458.pdf",
-      "summary": "Official notice regarding candidate withdrawal options before Round 3."
-    },
-    {
-      "id": "aaccc-important-notice-regarding-aaccc-pg-ayur",
-      "state": "Central (AACCC)",
-      "title": "Important Notice Regarding AACCC PG Ayurveda Counselling 2026-27",
-      "year": "2026",
-      "date": "2026-11-20",
-      "category": "Notice",
-      "is_urgent": false,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261120589059434.pdf",
-      "summary": "Official instructions and advisory for AYUSH PG candidates."
-    },
-    {
-      "id": "hary-pg-counselling-withheld-by-ncism-result",
-      "state": "Haryana",
-      "title": "PG counselling withheld by NCISM, result of AIAPGET will be revised. So, revised schedule of PG Counselling will be display later on",
-      "date": "2026-11-19",
-      "category": "Result",
-      "is_urgent": true,
-      "official_link": "https://skau.ac.in/pg-counselling-withheld-by-ncism-result-of-aiapget-will-be-revised-so-revised-schedule-of-pg-counselling-will-be-display-later-on",
-      "summary": "Official notice from SKAU Kurukshetra regarding PG Counselling schedule revision."
-    },
-    {
-      "id": "madh-guidelines-for-all-india-aiapget-pg-coun",
-      "state": "Madhya Pradesh",
-      "title": "Guidelines for All India AIAPGET - PG Counselling - 2026 (Ayurved and Homoeopathy course)",
-      "date": "2026-11-19",
-      "category": "Schedule Change",
-      "is_urgent": true,
-      "official_link": "https://ayush.mponline.gov.in/Quick Links/AyushPubImages/AyushLive/UG/2026/UGALLINDIA/AIQ PG 2026 Guidelines_45.pdf",
-      "summary": "Official MP Online Ayush rulebook and guidelines for AIAPGET PG candidates."
-    },
-    {
-      "id": "madh-important-notice-regarding-the-mp-state",
-      "state": "Madhya Pradesh",
-      "title": "Important Notice regarding MP State Ayush UG/PG Counselling 2026 (Credential Security)",
-      "date": "2026-11-19",
-      "category": "Notice",
-      "is_urgent": false,
-      "official_link": "https://ayush.mponline.gov.in/Quick Links/AyushPubImages/AyushLive/UG/2026/UGSTATE/Important Instructions for 2026-27 OTP_42.pdf",
-      "summary": "Advisory against sharing candidate credentials, OTPs, or passwords with third parties."
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
     },
     {
       "id": "hary-admission-notice-pg-md-ms-ayurveda-cours",
       "state": "Haryana",
       "title": "ADMISSION NOTICE PG (MD/MS AYURVEDA) COURSE ACADEMIC SESSION 2026 -27",
-      "date": "2026-11-19",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
       "official_link": "https://skau.ac.in/downloads/files/n6aeb1496902fe.pdf",
-      "summary": "Official admission announcement for MD/MS Ayurveda programmes at SKAU Kurukshetra."
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
     },
     {
-      "id": "raja-information-booklet-pg-ayurveda",
-      "state": "Rajasthan",
-      "title": "Information Booklet (PG - AYURVEDA) 2026-27",
-      "date": "2026-11-19",
+      "id": "hary-past-admission",
+      "state": "Haryana",
+      "title": "Past Admission",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
-      "official_link": "https://rajayushcounselling.com/Images/Notifications/1002/Information-Booklet-PG-AYURVEDA-2026-27.pdf?a=21",
-      "summary": "Official Rajasthan DSRRAU Information Booklet for PG Ayurveda Counselling."
+      "official_link": "https://skau.ac.in/past-admission.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-past-diploma-and-certificate-course",
+      "state": "Haryana",
+      "title": "Past Diploma and Certificate Course",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/past-diploma-and-certificate-course.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-diploma-and-certificate-course",
+      "state": "Haryana",
+      "title": "Diploma and Certificate Course",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/diploma-and-certificate-course.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-short-course",
+      "state": "Haryana",
+      "title": "Short Course",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/short-course.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-p-g-diploma-in-yoga-therapy",
+      "state": "Haryana",
+      "title": "P.G. Diploma in Yoga Therapy",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/pg-diploma-in-yoga-therapy.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-past-p-g-admission-2025-26",
+      "state": "Haryana",
+      "title": "Past P.G. Admission 2025-26",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/past-pg-admission-2025-26.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-p-g-admission-2026-27",
+      "state": "Haryana",
+      "title": "P.G Admission 2026-27",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/pg-admission-2026-27.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-past-u-g-admission-2025-26",
+      "state": "Haryana",
+      "title": "Past U.G. Admission 2025-26",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/past-ug-admission-2025-26.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-u-g-admission-2026-27",
+      "state": "Haryana",
+      "title": "U.G. Admission 2026-27",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/ug-admission-2026-27.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-u-g-admission",
+      "state": "Haryana",
+      "title": "U.G. Admission",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/ug-admission.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-list-of-holidays",
+      "state": "Haryana",
+      "title": "List of Holidays",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/list-holidays.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-faculty-of-homeopathy",
+      "state": "Haryana",
+      "title": "Faculty of Homeopathy",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/faculty-of-homeopathy.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-research-innovation",
+      "state": "Haryana",
+      "title": "Research & Innovation",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/researchinnovation.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-swasthavritta",
+      "state": "Haryana",
+      "title": "Swasthavritta",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/swasthavritta.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-shalya-tantra",
+      "state": "Haryana",
+      "title": "Shalya Tantra",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/shalya-tantra.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-shalakya-tantra",
+      "state": "Haryana",
+      "title": "Shalakya Tantra",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/shalakya-tantra.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-rog-nidan-evam-vikriti-vigyan",
+      "state": "Haryana",
+      "title": "Rog Nidan Evam Vikriti Vigyan",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/rog-nidan-evam-vikriti-vigyan.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-rasa-shastra-bhaishajya-kalpana",
+      "state": "Haryana",
+      "title": "Rasa Shastra & Bhaishajya Kalpana",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/rasa-shastrabhaishajya-kalpana.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-rachana-sharira",
+      "state": "Haryana",
+      "title": "Rachana Sharira",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/rachana-sharira.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-prasuti-stri-roga",
+      "state": "Haryana",
+      "title": "Prasuti & Stri Roga",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/prasutistri-roga.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-panchkarma",
+      "state": "Haryana",
+      "title": "Panchkarma",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/panchkarma.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-kriya-sharira",
+      "state": "Haryana",
+      "title": "Kriya Sharira",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/kriya-sharira.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-kaya-chikitsa",
+      "state": "Haryana",
+      "title": "Kaya Chikitsa",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/kaya-chikitsa.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-kaumarabhritya-bala-roga",
+      "state": "Haryana",
+      "title": "Kaumarabhritya-bala Roga",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/kaumarabhritya-bala-roga.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-dravyaguna-vigyana",
+      "state": "Haryana",
+      "title": "Dravyaguna Vigyana",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/dravyaguna-vigyana.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-agad-tantra-evum-vidhi-vaidyaka",
+      "state": "Haryana",
+      "title": "Agad Tantra Evum Vidhi Vaidyaka",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/agad-tantra-evum-vidhi-vaidyaka.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-departments",
+      "state": "Haryana",
+      "title": "Departments",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/departments.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-academic-calendar",
+      "state": "Haryana",
+      "title": "Academic Calendar",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/academic-calendar.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-details-of-academic-programs",
+      "state": "Haryana",
+      "title": "Details of Academic Programs",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/details-of-academic-programs",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-vice-chancellor",
+      "state": "Haryana",
+      "title": "Vice-Chancellor",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/vice-chancellor.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-chancellor",
+      "state": "Haryana",
+      "title": "Chancellor",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/chancellor.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-act-and-statutes",
+      "state": "Haryana",
+      "title": "Act and Statutes",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/act-and-statutes.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
     },
     {
       "id": "raja-information-booklet-pg-homeopathy",
       "state": "Rajasthan",
-      "title": "Information Booklet (PG - HOMEOPATHY) 2026-27",
-      "date": "2026-11-19",
+      "title": "Information Booklet (PG - HOMEOPATHY)",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
       "official_link": "https://rajayushcounselling.com/Images/Notifications/1002/Information-Booklet-PG-HOMEOPATHY-2026-27.pdf?a=2",
-      "summary": "Official Rajasthan DSRRAU Information Booklet for PG Homoeopathy Counselling."
+      "summary": "Official notice update released for Rajasthan AIAPGET counseling."
     },
     {
-      "id": "west-pg-ayush",
-      "state": "West Bengal",
-      "title": "WBMCC PG AYUSH Counselling Portal",
-      "date": "2026-11-19",
+      "id": "raja-information-booklet-pg-ayurveda",
+      "state": "Rajasthan",
+      "title": "Information Booklet (PG - AYURVEDA)",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
-      "official_link": "https://wbmcc.nic.in/pg-ayush-counselling/",
-      "summary": "Official portal for West Bengal PG AYUSH seat allotment and state quota rounds."
+      "official_link": "https://rajayushcounselling.com/Images/Notifications/1002/Information-Booklet-PG-AYURVEDA-2026-27.pdf?a=21",
+      "summary": "Official notice update released for Rajasthan AIAPGET counseling."
     },
     {
-      "id": "aaccc-kind-attention-to-candidates-participati",
-      "state": "Central (AACCC)",
-      "title": "Kind attention to Candidates participating in AACCC PG R-2 2026-27",
-      "year": "2026",
-      "date": "2026-11-16",
-      "category": "Schedule Change",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261116206010839.pdf",
-      "summary": "Official advisory regarding Round 2 choice filling and document verification."
-    },
-    {
-      "id": "aaccc-kind-attention-to-all-candidates-partici",
-      "state": "Central (AACCC)",
-      "title": "Kind Attention to all candidates participating in AACCC PG Ayurveda 2026-27",
-      "year": "2026",
-      "date": "2026-11-06",
-      "category": "Schedule Change",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611061894449375.pdf",
-      "summary": "Guidelines and seat vacancy updates for PG Ayurveda counselling."
-    },
-    {
-      "id": "aaccc-reporting-rules-aaccc-pg-r-1-2026-27",
-      "state": "Central (AACCC)",
-      "title": "Reporting Rules AACCC PG R-1 2026-27",
-      "year": "2026",
-      "date": "2026-11-06",
+      "id": "raja-information-booklet-ug",
+      "state": "Rajasthan",
+      "title": "Information Booklet (UG)",
+      "date": "2026-11-30",
       "category": "Notice",
       "is_urgent": false,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261106276513124.pdf",
-      "summary": "Mandatory reporting documents, fee submission, and physical verification rules."
+      "official_link": "https://rajayushcounselling.com/Images/Notifications/1001/Information-Booklet-UG-2026-27.pdf",
+      "summary": "Official notice update released for Rajasthan AIAPGET counseling."
     },
     {
-      "id": "aaccc-notice-regarding-provisional-result-aacc",
-      "state": "Central (AACCC)",
-      "title": "Notice regarding Provisional Result AACCC PG R-1 2026-27",
-      "year": "2026",
-      "date": "2026-11-05",
-      "category": "Result",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261105927183500.pdf",
-      "summary": "Provisional allotment list announcement and discrepancy submission window."
+      "id": "guja-archive-2020-for-15-aiq-seats-of-bams-bh",
+      "state": "Gujarat",
+      "title": "Archive 2020 For 15% AIQ Seats of BAMS & BHMS Self-Financed Colleges, Gujarat state",
+      "date": "2026-11-30",
+      "category": "Seat Matrix",
+      "is_urgent": false,
+      "official_link": "https://www.medadmgujarat.org/ug/UGAYUS_Home.aspx",
+      "summary": "Official seat matrix update released for Gujarat AIAPGET counseling."
     },
     {
-      "id": "aaccc-kind-attention-notice-regarding-uploadin",
-      "state": "Central (AACCC)",
-      "title": "Kind Attention: Notice regarding Uploading of Revised Seat Matrix & Re-Filling of Choices",
-      "year": "2026",
-      "date": "2026-11-02",
-      "category": "Choice Filling",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611021351492532.pdf",
-      "summary": "Revised seat matrix notification for AYUSH PG candidates."
+      "id": "hary-important-website",
+      "state": "Haryana",
+      "title": "Important Website",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/important-website.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
     },
     {
-      "id": "aaccc-registration-unlocking-facility-in-aaccc",
-      "state": "Central (AACCC)",
-      "title": "Registration Unlocking facility in AACCC PG R-1 2026-27",
-      "year": "2026",
-      "date": "2026-10-30",
-      "category": "Choice Filling",
-      "is_urgent": true,
-      "official_link": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/10/202610301622568787.pdf",
-      "summary": "Registration unlocking facility allowed for candidates wishing to modify profile/choices."
+      "id": "hary-central-council-of-indian-medicine",
+      "state": "Haryana",
+      "title": "Central Council of Indian Medicine",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://www.ccimindia.net.in/central-council-of-indian-medicine/",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-ugc-new-delhi",
+      "state": "Haryana",
+      "title": "UGC, New Delhi",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://www.ugc.gov.in/",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-department-of-ayush",
+      "state": "Haryana",
+      "title": "Department of AYUSH",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://ayush.gov.in/",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-corrigendum-1-related-to-advt-no-nt-01-2",
+      "state": "Haryana",
+      "title": "Corrigendum-1 related to Advt. No. NT-01/2026 to 03/2026",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/n6a85331bd6463.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-ugc-grant-commission-affiliation-registe",
+      "state": "Haryana",
+      "title": "UGC grant Commission affiliation/register letter to Shri Krishna AYUSH University, Kurukshetra under section 22 of the UGC Act 1956.",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/n6ac5fe87f2361.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-prospectus-of-diploma-in-panchkarma-tech",
+      "state": "Haryana",
+      "title": "Prospectus of Diploma in Panchkarma Technician cum Therapist Course (DPTTC), D. Pharmacy (Ayurveda), Panchkarma Assistant Training Certificate Course (PATCC), Certificate Course in Yoga Sciences (CCYS) for Academic Session 2026-27",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/n6ab742c2448dd.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-walk-in-interview-for-teaching-positions",
+      "state": "Haryana",
+      "title": "Walk in interview for teaching positions on temporary basic against the advt.no Advt. No. VF-10/2026",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/n6b0813eeca9ec.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-physical-counselling-for-panchkarma-assi",
+      "state": "Haryana",
+      "title": "Physical Counselling for Panchkarma Assistant Training Certificate Course for the Session 2026-27",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/downloads/files/n6b0815609a830.pdf",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-click-here-to-download-the-advance-city",
+      "state": "Haryana",
+      "title": "Click here to download the Advance city intimation for conduct of Written Tests (MCQs based) on 22.11.2026 for recruitment to the post of Staff Nurse (against Advt. No. 01/2026, Phase-1) Ayurvedic Pharmacist (against Advt.No. 02/2026, Phase 1)",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.eapplynow.com/",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-anveshan-2026",
+      "state": "Haryana",
+      "title": "ANVESHAN 2026",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://app.projectset.com/university-landing/3a3310fb713611f0959906f3ecccf807 ",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
+    },
+    {
+      "id": "hary-video-gallery",
+      "state": "Haryana",
+      "title": "Video Gallery",
+      "date": "2026-11-30",
+      "category": "Notice",
+      "is_urgent": false,
+      "official_link": "https://skau.ac.in/video-gallery.html",
+      "summary": "Official notice update released for Haryana AIAPGET counseling."
     }
   ]
 }

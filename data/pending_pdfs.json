@@ -1,5 +1,203 @@
 [
   {
+    "id": "pdf-final-seniority-list-of-profes-1796020925",
+    "state": "Haryana",
+    "title": "Final Seniority List of Professor",
+    "detected_at": "2026-11-30T06:42:05.726960+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n69536d5135a9c.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-advertisement-for-filling-up-v-1796020925",
+    "state": "Haryana",
+    "title": "Advertisement for filling up various Non-teaching/Para-Medical posts on regular basis through direct recruitment (Advt. No. NT-01/2026 to 03/2026)",
+    "detected_at": "2026-11-30T06:42:05.691682+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6a68987d53091.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-corrigendum-1-related-to-advt--1796020925",
+    "state": "Haryana",
+    "title": "Corrigendum-1 related to Advt. No. NT-01/2026 to 03/2026",
+    "detected_at": "2026-11-30T06:42:05.665868+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6a85331bd6463.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-prospectus-of-diploma-in-panch-1796020925",
+    "state": "Haryana",
+    "title": "Prospectus of Diploma in Panchkarma Technician cum Therapist Course (DPTTC), D. Pharmacy (Ayurveda), Panchkarma Assistant Training Certificate Course (PATCC), Certificate Course in Yoga Sciences (CCYS) for Academic Session 2026-27",
+    "detected_at": "2026-11-30T06:42:05.634285+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6ab742a0db4e4.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-blacklisting-of-firm-ms-sushma-1796020925",
+    "state": "Haryana",
+    "title": "Blacklisting of firm Ms Sushma enterpriises VPO Mahara Sonepat for non-compliance of GeM Contract obligations",
+    "detected_at": "2026-11-30T06:42:05.597174+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6a3f52dcb5c44.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-advertisement-for-filling-up-v-1796020925",
+    "state": "Haryana",
+    "title": "Advertisement for filling up various Non-teaching posts on regular basis through direct recruitment (Advt. No. NT-04/2026 to 11/2026)",
+    "detected_at": "2026-11-30T06:42:05.566825+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6aaccdfd3d3a6.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-ugc-grant-commission-affiliati-1796020925",
+    "state": "Haryana",
+    "title": "UGC grant Commission affiliation/register letter to Shri Krishna AYUSH University, Kurukshetra under section 22 of the UGC Act 1956.",
+    "detected_at": "2026-11-30T06:42:05.522638+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6ac5fe87f2361.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-prospectus-of-diploma-in-panch-1796020925",
+    "state": "Haryana",
+    "title": "Prospectus of Diploma in Panchkarma Technician cum Therapist Course (DPTTC), D. Pharmacy (Ayurveda), Panchkarma Assistant Training Certificate Course (PATCC), Certificate Course in Yoga Sciences (CCYS) for Academic Session 2026-27",
+    "detected_at": "2026-11-30T06:42:05.423526+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6ab742c2448dd.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-notice-regarding-facility-of-s-1796020925",
+    "state": "Haryana",
+    "title": "Notice regarding facility of Scribe and Extra/Compensatory Time for PwBD Candidates for Written Examination for the posts of Staff Nurse, Ayurvedic Pharmacist and Clerk",
+    "detected_at": "2026-11-30T06:42:05.390957+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6af5b3a308926.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-regarding-provisionally-allott-1796020925",
+    "state": "Haryana",
+    "title": "Regarding Provisionally allotted list of CCYS",
+    "detected_at": "2026-11-30T06:42:05.356736+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6b0020970c1a5.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-p-g-notification-1796020925",
+    "state": "Haryana",
+    "title": "P.G Notification",
+    "detected_at": "2026-11-30T06:42:05.321360+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6aeabbec7f653.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-walk-in-interview-for-teaching-1796020925",
+    "state": "Haryana",
+    "title": "Walk in interview for teaching positions on temporary basic against the advt.no Advt. No. VF-10/2026",
+    "detected_at": "2026-11-30T06:42:05.298138+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6b0813eeca9ec.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-physical-counselling-for-panch-1796020925",
+    "state": "Haryana",
+    "title": "Physical Counselling for Panchkarma Assistant Training Certificate Course for the Session 2026-27",
+    "detected_at": "2026-11-30T06:42:05.270880+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6b0815609a830.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-notification-regarding-schedul-1796020925",
+    "state": "Haryana",
+    "title": "Notification regarding schedule for Date sheet And Examination Centre for Pre-ph.d Batch 2024 Re-Appear Examinations Nov-2026",
+    "detected_at": "2026-11-30T06:42:05.232903+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6aeaf97c383ff.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-revised-final-answer-key-for-t-1796020925",
+    "state": "Haryana",
+    "title": "Revised Final Answer Key for the Recruitment Test Held on 22.11.2026 after Objection Review",
+    "detected_at": "2026-11-30T06:42:05.204789+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6b0a66045c2cf.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-homeopathy-1796020925",
+    "state": "Haryana",
+    "title": "Homeopathy",
+    "detected_at": "2026-11-30T06:42:05.174168+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/n6a3cf42aca02d.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-list-of-holidays-1796020925",
+    "state": "Haryana",
+    "title": "List of Holidays",
+    "detected_at": "2026-11-30T06:42:05.150461+00:00",
+    "status": "pending_review",
+    "source_url": "https://skau.ac.in/downloads/files/list-holidays.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-information-booklet-ug--1796020915",
+    "state": "Rajasthan",
+    "title": "Information Booklet (UG)",
+    "detected_at": "2026-11-30T06:41:55.403834+00:00",
+    "status": "pending_review",
+    "source_url": "https://rajayushcounselling.com/Images/Notifications/1001/Information-Booklet-UG-2026-27.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-notice-regarding-online-seat-w-1796020858",
+    "state": "Central (AACCC)",
+    "title": "Notice regarding online seat withdrawal facility of AACCC-PG Counseling A.Y 2026-27.",
+    "detected_at": "2026-11-30T06:40:58.420638+00:00",
+    "status": "pending_review",
+    "source_url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611211919398477.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-advisory-regarding-reliance-on-1796020858",
+    "state": "Central (AACCC)",
+    "title": "Advisory Regarding Reliance on Official Information and Avoidance of Misleading Information in AACCC-PG Counselling-2026",
+    "detected_at": "2026-11-30T06:40:58.383235+00:00",
+    "status": "pending_review",
+    "source_url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611211150469285.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-notice-regarding-provisional-r-1796020858",
+    "state": "Central (AACCC)",
+    "title": "Notice regarding Provisional Result of AACCC PG R-2 2026-27",
+    "detected_at": "2026-11-30T06:40:58.341328+00:00",
+    "status": "pending_review",
+    "source_url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/20261124604630328.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
+    "id": "pdf-reporting-rules-for-aaccc-pg-r-1796020858",
+    "state": "Central (AACCC)",
+    "title": "Reporting Rules for AACCC PG Round 2 2026-27",
+    "detected_at": "2026-11-30T06:40:58.310744+00:00",
+    "status": "pending_review",
+    "source_url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/11/202611241624355183.pdf",
+    "notes": "Automatically detected by scraper. Ready for cutoff extraction."
+  },
+  {
     "id": "pdf-regarding-provisionally-allott-1795232610",
     "state": "Haryana",
     "title": "Regarding Provisionally allotted list of 3rd Round PATCC",

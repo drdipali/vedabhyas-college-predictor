@@ -362,7 +362,10 @@ NON_AYUSH_DISQUALIFIERS = [
     'btech', 'mtech', 'polytechnic', 'mca', 'mba', 'b.arch', 'architecture',
     'medical/dnb', 'pg medical', 'pg dental', 'pg nursing', 'neet pg', 'neet-pg',
     'neet ss', 'agriculture', 'pharmacy', 'b.pharm', 'm.pharm', 'b.ed', 'bed',
-    'm.ed', 'hotel management', 'fisheries', 'veterinary', 'non-utilization'
+    'm.ed', 'hotel management', 'fisheries', 'veterinary', 'non-utilization',
+    'recruitment', 'non-teaching', 'seniority list', 'blacklisting', 'kulgeet',
+    'digital library', 'about hospital', 'affiliated colleges', 'inet business',
+    'staff nurse', 'clerk', 'direct recruitment'
 ]
 
 GENERIC_NOISE_TITLES = [
@@ -370,7 +373,8 @@ GENERIC_NOISE_TITLES = [
     'cap statistics', 'important videos of cet & cap', '2025-2026', '2026-2027',
     'admission process a.y. 2026-2027', 'cap information brochure', 'past p.g. admission',
     'faculty of ayurveda', 'ayurveda samhita evum siddhant', 'p.g diploma in yoga therapy',
-    'p.g admission'
+    'p.g admission', 'learn more us', 'notifications', 'board login', 'college login',
+    'participating institutes profile', 'view all news', 'view all events', 'p.g notification'
 ]
 
 def is_valid_ayush_notice(title, url, portal_info=None):
