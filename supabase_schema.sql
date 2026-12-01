@@ -311,6 +311,64 @@ CREATE TRIGGER set_preferences_updated_at
     FOR EACH ROW
     EXECUTE FUNCTION public.handle_updated_at();
 
+-- ------------------------------------------------------------------------------
+-- 11. CREATE TABLE: college_profiles (Official AACCC PG 2026 Institute Profiles)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.college_profiles (
+    institute_code TEXT PRIMARY KEY,
+    institute_type TEXT,
+    institute_name TEXT NOT NULL,
+    state TEXT,
+    program TEXT,
+    tuition_fee TEXT,
+    other_fees TEXT,
+    hostel_available TEXT,
+    hostel_fee TEXT,
+    stipend_year1 TEXT,
+    stipend_year2 TEXT,
+    stipend_year3 TEXT,
+    bond_applicable TEXT,
+    bond_years TEXT,
+    bond_penalty_amount TEXT,
+    bond_terms_raw TEXT,
+    website TEXT,
+    contact_details TEXT,
+    raw_profile_text TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_college_profiles_state ON public.college_profiles(state);
+CREATE INDEX IF NOT EXISTS idx_college_profiles_type ON public.college_profiles(institute_type);
+
+ALTER TABLE public.college_profiles ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can view college profiles" ON public.college_profiles;
+CREATE POLICY "Public can view college profiles"
+    ON public.college_profiles
+    FOR SELECT
+    USING (true);
+
+DROP POLICY IF EXISTS "Super admin can manage college profiles" ON public.college_profiles;
+CREATE POLICY "Super admin can manage college profiles"
+    ON public.college_profiles
+    FOR ALL
+    TO authenticated
+    USING (
+        auth.jwt() ->> 'email' IN ('dipalichaudhari929@gmail.com')
+        OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'super_admin'
+    )
+    WITH CHECK (
+        auth.jwt() ->> 'email' IN ('dipalichaudhari929@gmail.com')
+        OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'super_admin'
+    );
+
+DROP TRIGGER IF EXISTS set_college_profiles_updated_at ON public.college_profiles;
+CREATE TRIGGER set_college_profiles_updated_at
+    BEFORE UPDATE ON public.college_profiles
+    FOR EACH ROW
+    EXECUTE FUNCTION public.handle_updated_at();
+
 -- ==============================================================================
 -- Schema creation complete!
 -- ==============================================================================

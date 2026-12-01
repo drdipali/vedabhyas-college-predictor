@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Category, QuotaFilter, InstitutionTypeFilter } from '../types';
-import { Search, SlidersHorizontal, Sparkles, ChevronRight, Hash, Users, MapPin, Building2, Landmark, GraduationCap, Stethoscope } from 'lucide-react';
+import { Search, SlidersHorizontal, Sparkles, ChevronRight, Hash, Users, MapPin, Building2, Landmark, GraduationCap, Stethoscope, ScrollText, Wallet, IndianRupee } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface PredictorFormProps {
@@ -22,6 +22,12 @@ interface PredictorFormProps {
   availableStates: string[];
   sortBy: 'chance' | 'rank' | 'name';
   setSortBy: (sort: 'chance' | 'rank' | 'name') => void;
+  noBondOnly: boolean;
+  setNoBondOnly: (val: boolean) => void;
+  maxAnnualFee: number | null;
+  setMaxAnnualFee: (val: number | null) => void;
+  stipendAvailableOnly: boolean;
+  setStipendAvailableOnly: (val: boolean) => void;
   onPredict: () => void;
 }
 
@@ -47,6 +53,12 @@ export const PredictorForm: React.FC<PredictorFormProps> = ({
   availableStates,
   sortBy,
   setSortBy,
+  noBondOnly,
+  setNoBondOnly,
+  maxAnnualFee,
+  setMaxAnnualFee,
+  stipendAvailableOnly,
+  setStipendAvailableOnly,
   onPredict,
 }) => {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
@@ -276,10 +288,64 @@ export const PredictorForm: React.FC<PredictorFormProps> = ({
                     ? 'Hide Advanced Filters' 
                     : `Filter by State (${availableStates.length}), Branch (${availableBranches.length}) & Sort`}
                 </span>
-                {(branchFilter !== 'All' || stateFilter !== 'All' || searchQuery) && (
+                {(branchFilter !== 'All' || stateFilter !== 'All' || searchQuery || noBondOnly || stipendAvailableOnly || maxAnnualFee !== null) && (
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1" />
                 )}
               </button>
+            </div>
+
+            {/* Quick Profile Filters: No Bond Only, Stipend Available, Max Annual Fee */}
+            <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
+                Profile Filters:
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setNoBondOnly(!noBondOnly)}
+                aria-pressed={noBondOnly}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                  noBondOnly
+                    ? 'bg-teal-500/20 text-teal-300 border-teal-400 shadow-[0_0_12px_rgba(20,184,166,0.25)]'
+                    : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+                }`}
+              >
+                <ScrollText className="w-3.5 h-3.5 text-teal-400" />
+                <span>No Bond Only</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStipendAvailableOnly(!stipendAvailableOnly)}
+                aria-pressed={stipendAvailableOnly}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                  stipendAvailableOnly
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
+                    : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+                }`}
+              >
+                <Wallet className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Stipend Available</span>
+              </button>
+
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/80 border border-white/10 text-xs">
+                <IndianRupee className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <label htmlFor="max-fee-select" className="text-slate-400 text-[11px] font-medium whitespace-nowrap">
+                  Max Annual Fee:
+                </label>
+                <select
+                  id="max-fee-select"
+                  value={maxAnnualFee === null ? '' : String(maxAnnualFee)}
+                  onChange={(e) => setMaxAnnualFee(e.target.value ? Number(e.target.value) : null)}
+                  className="bg-transparent text-amber-300 font-semibold text-xs focus:outline-none cursor-pointer pr-1"
+                >
+                  <option value="" className="bg-slate-900 text-slate-200">Any Fee</option>
+                  <option value="50000" className="bg-slate-900 text-slate-200">≤ ₹50,000 / yr</option>
+                  <option value="100000" className="bg-slate-900 text-slate-200">≤ ₹1,00,000 / yr</option>
+                  <option value="300000" className="bg-slate-900 text-slate-200">≤ ₹3,00,000 / yr</option>
+                  <option value="500000" className="bg-slate-900 text-slate-200">≤ ₹5,00,000 / yr</option>
+                </select>
+              </div>
             </div>
 
             {/* Expandable Advanced Filters */}

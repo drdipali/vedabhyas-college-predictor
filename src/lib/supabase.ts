@@ -6,7 +6,8 @@ import type {
   CollegeAdminProfile,
   StudentPreference,
   StudentCollegeSuggestion,
-  StudentSuggestionPayload 
+  StudentSuggestionPayload,
+  AACCCInstituteProfile
 } from '../types';
 import { collegesData } from '../data/colleges';
 
@@ -1288,4 +1289,23 @@ export const rejectStudentSuggestion = async (
   }
 
   return { success: true };
+};
+
+// -----------------------------------------------------------------------------
+// AACCC PG 2026 INSTITUTE PROFILES LOADER
+// -----------------------------------------------------------------------------
+export const getLiveCollegeProfiles = async (): Promise<AACCCInstituteProfile[]> => {
+  if (isSupabaseConfigured()) {
+    try {
+      const { data, error } = await supabase
+        .from('college_profiles')
+        .select('*');
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return data as AACCCInstituteProfile[];
+      }
+    } catch (err) {
+      console.warn('Supabase college_profiles fetch fallback to JSON:', err);
+    }
+  }
+  return [];
 };

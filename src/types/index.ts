@@ -47,6 +47,8 @@ export interface College {
   verified_by?: string;
   annual_fee?: string;
   monthly_stipend?: string;
+  institute_code?: string;
+  aaccc_profile?: AACCCInstituteProfile;
   // Optional legacy fields for backward compatibility
   stipend?: string | null;
   stipendAmount?: number;
@@ -55,6 +57,38 @@ export interface College {
   opdPerDay?: number;
   established?: number;
   description?: string;
+}
+
+export interface AACCCInstituteProfile {
+  institute_type: string;
+  institute_name: string;
+  institute_code: string;
+  state: string;
+  program: string;
+  tuition_fee: string;
+  other_fees: string;
+  hostel_available: string;
+  hostel_fee: string;
+  stipend_year1: string;
+  stipend_year2: string;
+  stipend_year3: string;
+  bond_applicable: string;
+  bond_years: string;
+  bond_penalty_amount: string;
+  bond_terms_raw?: string;
+  website: string;
+  contact_details: string;
+  raw_profile_text?: string;
+}
+
+export interface AACCCProfilesDataset {
+  metadata: {
+    source: string;
+    source_url: string;
+    total_institutes: number;
+    exported_at: string;
+  };
+  profiles: AACCCInstituteProfile[];
 }
 
 export interface PredictionResult {

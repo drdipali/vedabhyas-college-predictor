@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import type { Category, QuotaFilter, InstitutionTypeFilter, PredictionResult, StudentProfile, CounsellingAlertsFeed, AACCCCutoffsDataset } from './types';
+import type { Category, QuotaFilter, InstitutionTypeFilter, PredictionResult, StudentProfile, CounsellingAlertsFeed, AACCCCutoffsDataset, AACCCInstituteProfile, AACCCProfilesDataset } from './types';
+import aacccProfilesFallback from './data/aaccc_pg_2026_profiles.json';
 import { collegesData, getAllStates, getAllBranches } from './data/colleges';
+import { findMatchingProfile } from './lib/profileMatcher';
 import { predictCollegeChances } from './utils/predictor';
 import { getCurrentStudent, clearCurrentStudent } from './data/mockStudents';
 import { defaultCounsellingFeed, mergeCounsellingFeeds, manualNotices } from './data/counselling';
@@ -22,7 +24,7 @@ import { SetNewPasswordModal } from './components/SetNewPasswordModal';
 import { StudentPreferenceListModal } from './components/StudentPreferenceListModal';
 import { AddMissingCollegeModal } from './components/AddMissingCollegeModal';
 import { Footer } from './components/Footer';
-import { getLiveApprovedColleges, supabase, fetchStudentPreferences, addStudentPreference } from './lib/supabase';
+import { getLiveApprovedColleges, getLiveCollegeProfiles, supabase, fetchStudentPreferences, addStudentPreference } from './lib/supabase';
 import type { College, StudentPreference } from './types';
 
 export const App: React.FC = () => {
@@ -143,6 +145,9 @@ export const App: React.FC = () => {
   const [branchFilter, setBranchFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'chance' | 'rank' | 'name'>('chance');
+  const [noBondOnly, setNoBondOnly] = useState<boolean>(false);
+  const [maxAnnualFee, setMaxAnnualFee] = useState<number | null>(null);
+  const [stipendAvailableOnly, setStipendAvailableOnly] = useState<boolean>(false);
 
   // Modal states
   const [selectedCollege, setSelectedCollege] = useState<PredictionResult | null>(null);
@@ -152,23 +157,29 @@ export const App: React.FC = () => {
   const availableStates = useMemo(() => getAllStates(), []);
   const availableBranches = useMemo(() => getAllBranches(), []);
 
-  // Live AACCC 2025 Cutoffs Dataset
+  // Live AACCC 2025/2026 Cutoffs & Institute Profiles Datasets
   const [cutoffsDataset, setCutoffsDataset] = useState<AACCCCutoffsDataset | null>(null);
+  const [collegeProfiles, setCollegeProfiles] = useState<AACCCInstituteProfile[]>(
+    () => ((aacccProfilesFallback as unknown as AACCCProfilesDataset)?.profiles || [])
+  );
   const [isRefreshingFeed, setIsRefreshingFeed] = useState(false);
 
-  // Fetch dynamic counselling updates, manual notices, and official AACCC cutoffs with cache-busting
+  // Fetch dynamic counselling updates, manual notices, official AACCC cutoffs, and PG 2026 institute profiles
   const refreshFeed = useCallback(async () => {
     setIsRefreshingFeed(true);
     const cacheBuster = `?t=${Date.now()}`;
     const scrapedUrl = `${import.meta.env.BASE_URL}data/counselling_updates.json${cacheBuster}`;
     const manualUrl = `${import.meta.env.BASE_URL}data/manual_notices.json${cacheBuster}`;
     const cutoffsUrl = `${import.meta.env.BASE_URL}data/aaccc_2025_cutoffs.json${cacheBuster}`;
+    const profilesUrl = `${import.meta.env.BASE_URL}data/aaccc_pg_2026_profiles.json${cacheBuster}`;
 
     try {
-      const [scrapedData, manualData, cutoffsData] = await Promise.all([
+      const [scrapedData, manualData, cutoffsData, profilesJson, supabaseProfiles] = await Promise.all([
         fetch(scrapedUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch(manualUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch(cutoffsUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(profilesUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        getLiveCollegeProfiles().catch(() => []),
       ]);
 
       const liveManual = Array.isArray(manualData) && manualData.length > 0 
@@ -182,6 +193,16 @@ export const App: React.FC = () => {
 
       if (cutoffsData && typeof cutoffsData === 'object' && Array.isArray((cutoffsData as AACCCCutoffsDataset).cutoffs)) {
         setCutoffsDataset(cutoffsData as AACCCCutoffsDataset);
+      }
+
+      const jsonProfiles = (profilesJson && typeof profilesJson === 'object' && Array.isArray((profilesJson as AACCCProfilesDataset).profiles))
+        ? (profilesJson as AACCCProfilesDataset).profiles
+        : [];
+      if (supabaseProfiles.length > 0 || jsonProfiles.length > 0) {
+        const mergedMap = new Map<string, AACCCInstituteProfile>();
+        jsonProfiles.forEach((p) => mergedMap.set(p.institute_code, p));
+        supabaseProfiles.forEach((p) => mergedMap.set(p.institute_code, p));
+        setCollegeProfiles(Array.from(mergedMap.values()));
       }
     } catch {
       // Fall back gracefully to bundled defaultCounsellingFeed
@@ -272,8 +293,23 @@ export const App: React.FC = () => {
       });
     }
 
+    // Link official AACCC PG 2026 Institute Profiles (Fee, Stipend, Bond, Hostel, Contact)
+    if (collegeProfiles.length > 0) {
+      map.forEach((col, cid) => {
+        const matchedProfile = findMatchingProfile(col, collegeProfiles);
+        if (matchedProfile) {
+          map.set(cid, {
+            ...col,
+            institute_code: matchedProfile.institute_code || col.institute_code,
+            website: matchedProfile.website || col.website,
+            aaccc_profile: matchedProfile,
+          });
+        }
+      });
+    }
+
     return Array.from(map.values());
-  }, [approvedLiveColleges, cutoffsDataset]);
+  }, [approvedLiveColleges, cutoffsDataset, collegeProfiles]);
 
   // Compute predictions only if student is authenticated
   const predictions = useMemo(() => {
@@ -287,7 +323,10 @@ export const App: React.FC = () => {
       institutionTypeFilter,
       stateFilter,
       searchQuery,
-      branchFilter
+      branchFilter,
+      noBondOnly,
+      maxAnnualFee,
+      stipendAvailableOnly
     );
 
     // Custom sorting
@@ -300,7 +339,7 @@ export const App: React.FC = () => {
       }
       return 0;
     });
-  }, [currentStudent, rank, category, quotaFilter, institutionTypeFilter, stateFilter, searchQuery, branchFilter, sortBy]);
+  }, [currentStudent, allColleges, rank, category, quotaFilter, institutionTypeFilter, stateFilter, searchQuery, branchFilter, noBondOnly, maxAnnualFee, stipendAvailableOnly, sortBy]);
 
   const handlePredict = () => {
     const resultsElement = document.getElementById('results-section');
@@ -444,6 +483,12 @@ export const App: React.FC = () => {
               availableStates={availableStates}
               sortBy={sortBy}
               setSortBy={setSortBy}
+              noBondOnly={noBondOnly}
+              setNoBondOnly={setNoBondOnly}
+              maxAnnualFee={maxAnnualFee}
+              setMaxAnnualFee={setMaxAnnualFee}
+              stipendAvailableOnly={stipendAvailableOnly}
+              setStipendAvailableOnly={setStipendAvailableOnly}
               onPredict={handlePredict}
             />
 

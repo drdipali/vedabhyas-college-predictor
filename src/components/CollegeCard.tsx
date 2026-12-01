@@ -9,8 +9,16 @@ import {
   Shield,
   GraduationCap,
   Plus,
-  Check
+  Check,
+  FileText
 } from 'lucide-react';
+import {
+  getFeePillLabel,
+  getStipendPillLabel,
+  getBondPillLabel,
+  isNoBondCollege,
+  hasStipendAvailable,
+} from '../lib/profileMatcher';
 
 interface CollegeCardProps {
   prediction: PredictionResult;
@@ -85,6 +93,12 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
 
   const ChanceIcon = chanceConfig.icon;
   const quotaLabel = college.quota_type || college.quota || 'AIQ';
+
+  const feePill = getFeePillLabel(college);
+  const stipendPill = getStipendPillLabel(college);
+  const bondPill = getBondPillLabel(college);
+  const noBond = isNoBondCollege(college);
+  const stipendActive = hasStipendAvailable(college);
 
   return (
     <div
@@ -172,23 +186,40 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
           </div>
         </div>
 
-        {/* Verified Fees & Stipend (if approved through College Portal) */}
-        {(college.annual_fee || college.monthly_stipend) && (
-          <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 mb-4 flex items-center justify-between text-[11px] shadow-sm">
-            {college.annual_fee && (
-              <div>
-                <span className="text-slate-400 block text-[9px] uppercase font-semibold">Verified Annual Fee</span>
-                <span className="text-emerald-300 font-bold font-mono">{college.annual_fee}</span>
-              </div>
-            )}
-            {college.monthly_stipend && (
-              <div className="text-right">
-                <span className="text-slate-400 block text-[9px] uppercase font-semibold">Verified Monthly Stipend</span>
-                <span className="text-emerald-300 font-bold font-mono">{college.monthly_stipend}</span>
-              </div>
-            )}
-          </div>
-        )}
+        {/* Quick AACCC 2026 Profile Summary Pills: Fee, Stipend, Bond */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-4">
+          <span
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/10 text-[11px] font-medium text-slate-200"
+            title={college.aaccc_profile?.tuition_fee || college.annual_fee || 'Annual Fee'}
+          >
+            <span aria-hidden="true">💰</span>
+            <span className="font-mono font-semibold text-amber-300">{feePill}</span>
+          </span>
+
+          <span
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium ${
+              stipendActive
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : 'bg-slate-800/70 border-white/10 text-slate-400'
+            }`}
+            title={college.aaccc_profile?.stipend_year1 || college.monthly_stipend || 'Monthly Stipend'}
+          >
+            <span aria-hidden="true">💵</span>
+            <span className="font-mono font-semibold">{stipendPill}</span>
+          </span>
+
+          <span
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium ${
+              noBond
+                ? 'bg-teal-500/10 border-teal-500/30 text-teal-300'
+                : 'bg-amber-500/10 border-amber-500/25 text-amber-300'
+            }`}
+            title={college.aaccc_profile?.bond_terms_raw || 'Bond Conditions'}
+          >
+            <span aria-hidden="true">📜</span>
+            <span className="font-semibold">{bondPill}</span>
+          </span>
+        </div>
 
         {/* Top Clinical Specialties Chips */}
         <div className="space-y-1.5 mb-5">
@@ -248,10 +279,12 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
             e.stopPropagation();
             onSelect(prediction);
           }}
-          className="p-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-white border border-white/10 hover:border-emerald-500/40 transition-colors cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
-          title="View reference cutoffs & details"
+          className="px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-slate-200 hover:text-white border border-white/10 hover:border-emerald-500/40 transition-colors cursor-pointer min-h-[38px] text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0"
+          title="View Full AACCC Profile, Fees, Stipend & Bond"
         >
-          <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+          <FileText className="w-3.5 h-3.5 text-emerald-400" />
+          <span>View Full Profile</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
         </button>
       </div>
 

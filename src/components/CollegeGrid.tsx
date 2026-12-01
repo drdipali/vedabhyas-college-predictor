@@ -95,7 +95,7 @@ export const CollegeGrid: React.FC<CollegeGridProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs uppercase tracking-wider font-semibold text-emerald-400">
-              AIAPGET 2024 Prediction Analysis
+              AIAPGET 2026 Prediction Analysis
             </span>
             <span className="text-slate-500">•</span>
             <span className="text-xs font-mono text-slate-300">

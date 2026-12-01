@@ -7,6 +7,11 @@ import type {
   QuotaFilter, 
   InstitutionTypeFilter 
 } from '../types';
+import {
+  getAnnualFeeNumeric,
+  hasStipendAvailable,
+  isNoBondCollege,
+} from '../lib/profileMatcher';
 
 /**
  * Predict admission chances for a student based on AIAPGET rank, category, branch and filters
@@ -19,7 +24,10 @@ export function predictCollegeChances(
   institutionTypeFilter: InstitutionTypeFilter = 'All',
   stateFilter: string = 'All',
   searchQuery: string = '',
-  branchFilter: string = 'All'
+  branchFilter: string = 'All',
+  noBondOnly: boolean = false,
+  maxAnnualFee: number | null = null,
+  stipendAvailableOnly: boolean = false
 ): PredictionResult[] {
   if (!userRank || userRank <= 0) {
     return [];
@@ -43,6 +51,22 @@ export function predictCollegeChances(
       // State filter
       if (stateFilter !== 'All' && college.state !== stateFilter) {
         return false;
+      }
+
+      // AACCC Profile Filters: No Bond Only, Max Annual Fee, Stipend Available
+      if (noBondOnly && !isNoBondCollege(college)) {
+        return false;
+      }
+
+      if (stipendAvailableOnly && !hasStipendAvailable(college)) {
+        return false;
+      }
+
+      if (maxAnnualFee !== null && maxAnnualFee > 0) {
+        const feeVal = getAnnualFeeNumeric(college);
+        if (feeVal === null || feeVal > maxAnnualFee) {
+          return false;
+        }
       }
 
       // Branch filter (e.g. Kayachikitsa, Shalya, Panchakarma, etc.)
